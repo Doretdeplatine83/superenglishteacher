@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprende Inglés</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p50:#faf8ff;--p100:#f0ebff;--p200:#ddd3ff;--p300:#c3adff;--p400:#a37fff;--p500:#8b5cf6;--p600:#7c3aed;--p700:#6d28d9;
+  --green:#16a34a;--green-bg:#f0fdf4;--green-border:#bbf7d0;
+  --red:#dc2626;--red-bg:#fef2f2;--red-border:#fecaca;
+  --white:#ffffff;--gray50:#fafafa;--gray100:#f4f4f5;--gray200:#e4e4e7;--gray400:#a1a1aa;--gray600:#52525b;--gray800:#27272a;
+  --radius:14px;--radius-sm:8px;--radius-lg:20px;
+  --shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(109,40,217,0.06);
+  --shadow-md:0 4px 24px rgba(109,40,217,0.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--gray800);min-height:100vh;-webkit-font-smoothing:antialiased;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;}
+
+/* BIENVENIDA */
+#screen-welcome{flex-direction:column;align-items:center;justify-content:center;padding:2rem;background:var(--white);position:relative;overflow:hidden;}
+#screen-welcome::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--p100) 0%,transparent 70%);top:-200px;right:-200px;pointer-events:none;}
+#screen-welcome::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,var(--p100) 0%,transparent 70%);bottom:-150px;left:-150px;pointer-events:none;}
+.welcome-inner{position:relative;z-index:1;max-width:480px;width:100%;text-align:center;}
+.brand{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--p600);letter-spacing:0.02em;margin-bottom:3rem;display:flex;align-items:center;gap:0.5rem;justify-content:center;}
+.brand-dot{width:6px;height:6px;background:var(--p400);border-radius:50%;}
+.welcome-heading{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,2.8rem);line-height:1.2;color:var(--gray800);margin-bottom:1rem;}
+.welcome-heading em{color:var(--p600);font-style:italic;}
+.welcome-sub{font-size:1rem;color:var(--gray600);line-height:1.6;margin-bottom:2.5rem;font-weight:400;}
+.name-form{display:flex;flex-direction:column;gap:0.75rem;align-items:center;}
+.name-input{width:100%;max-width:340px;padding:0.9rem 1.25rem;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--gray800);background:var(--white);transition:border-color 0.2s,box-shadow 0.2s;outline:none;}
+.name-input:focus{border-color:var(--p400);box-shadow:0 0 0 3px var(--p100);}
+.name-input::placeholder{color:var(--gray400);}
+.btn-primary{background:var(--p600);color:white;border:none;border-radius:var(--radius);padding:0.9rem 2rem;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.15s,box-shadow 0.2s;box-shadow:0 2px 12px rgba(124,58,237,0.25);width:100%;max-width:340px;}
+.btn-primary:hover{background:var(--p700);transform:translateY(-1px);box-shadow:0 4px 20px rgba(124,58,237,0.35);}
+.btn-primary:active{transform:translateY(0);}
+.btn-primary:disabled{opacity:0.45;cursor:default;transform:none;}
+
+/* TEMAS */
+#screen-topics{flex-direction:column;align-items:center;padding:3rem 2rem;background:var(--gray50);}
+.page-header{text-align:center;margin-bottom:2.5rem;max-width:560px;}
+.greeting-name{font-size:0.85rem;font-weight:500;color:var(--p500);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.75rem;}
+.page-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.2;color:var(--gray800);}
+.page-title em{color:var(--p600);font-style:italic;}
+.page-sub{font-size:0.95rem;color:var(--gray600);margin-top:0.6rem;line-height:1.6;}
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:720px;width:100%;}
+@media(max-width:540px){.category-grid{grid-template-columns:1fr;}}
+.category-card{background:var(--white);border:1.5px solid var(--gray200);border-radius:var(--radius-lg);padding:1.75rem 1.5rem;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s,transform 0.2s;text-align:left;position:relative;overflow:hidden;}
+.category-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--p300);border-radius:0 0 2px 2px;transform:scaleX(0);transition:transform 0.25s;transform-origin:left;}
+.category-card:hover{border-color:var(--p300);box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.category-card:hover::before{transform:scaleX(1);}
+.cat-icon{font-size:2rem;margin-bottom:0.75rem;display:block;}
+.cat-title{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--gray800);margin-bottom:0.35rem;}
+.cat-desc{font-size:0.85rem;color:var(--gray600);line-height:1.5;}
+.cat-count{margin-top:0.9rem;font-size:0.78rem;font-weight:600;color:var(--p500);}
+
+/* LISTA DE LECCIONES */
+#screen-lessons{flex-direction:column;align-items:center;padding:3rem 2rem;background:var(--gray50);}
+.back-btn{background:none;border:1.5px solid var(--gray200);border-radius:var(--radius-sm);padding:0.45rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;color:var(--gray600);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.4rem;margin-bottom:2rem;align-self:flex-start;max-width:720px;width:100%;}
+.back-btn:hover{border-color:var(--p300);color:var(--p600);}
+.lessons-list{display:flex;flex-direction:column;gap:0.75rem;max-width:720px;width:100%;}
+.lesson-row{background:var(--white);border:1.5px solid var(--gray200);border-radius:var(--radius);padding:1.25rem 1.5rem;cursor:pointer;display:flex;align-items:center;gap:1.25rem;transition:all 0.2s;}
+.lesson-row:hover{border-color:var(--p300);box-shadow:var(--shadow);transform:translateX(3px);}
+.lesson-number{width:36px;height:36px;border-radius:50%;background:var(--p100);color:var(--p600);font-weight:600;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.lesson-info{flex:1;}
+.lesson-title{font-weight:600;font-size:0.95rem;color:var(--gray800);margin-bottom:0.2rem;}
+.lesson-subtitle{font-size:0.82rem;color:var(--gray400);}
+.lesson-level{font-size:0.72rem;font-weight:600;letter-spacing:0.05em;padding:0.2rem 0.6rem;border-radius:20px;background:var(--p100);color:var(--p600);}
+.lesson-arrow{color:var(--gray400);font-size:1rem;}
+
+/* PANTALLA DE LECCIÓN */
+#screen-lesson{flex-direction:column;background:var(--white);min-height:100vh;}
+.lesson-header{padding:1.25rem 2rem;border-bottom:1px solid var(--gray100);display:flex;align-items:center;gap:1rem;position:sticky;top:0;background:var(--white);z-index:10;}
+.lesson-progress-wrap{flex:1;}
+.lesson-progress-label{font-size:0.75rem;color:var(--gray400);font-weight:500;margin-bottom:0.35rem;}
+.lesson-progress-bar{height:6px;background:var(--gray100);border-radius:3px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:var(--p500);border-radius:3px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1);}
+.lesson-step-label{font-size:0.8rem;font-weight:600;color:var(--p500);white-space:nowrap;}
+.lesson-phase{display:none;flex-direction:column;flex:1;padding:2.5rem 2rem;max-width:720px;margin:0 auto;width:100%;}
+.lesson-phase.active{display:flex;animation:fadeUp 0.35s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.phase-badge{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.3rem 0.75rem;border-radius:20px;margin-bottom:1.25rem;background:var(--p100);color:var(--p600);align-self:flex-start;}
+.phase-title{font-family:'DM Serif Display',serif;font-size:clamp(1.5rem,3.5vw,2rem);color:var(--gray800);margin-bottom:0.5rem;line-height:1.25;}
+.phase-intro{font-size:0.95rem;color:var(--gray600);line-height:1.65;margin-bottom:2rem;}
+
+/* REGLA */
+.rule-card{background:var(--p50);border:1.5px solid var(--p200);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;}
+.rule-card-title{font-weight:600;font-size:0.85rem;color:var(--p600);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em;}
+.rule-formula{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--gray800);margin-bottom:0.5rem;}
+.rule-formula span{color:var(--p600);}
+.rule-examples{margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;}
+.rule-example{display:flex;gap:0.75rem;align-items:flex-start;font-size:0.9rem;}
+.rule-example .en{font-weight:600;color:var(--gray800);flex:1;}
+.rule-example .es{color:var(--gray400);flex:1;font-style:italic;}
+.rule-extra{background:var(--white);border:1.5px solid var(--gray200);border-radius:var(--radius);padding:1.25rem;margin-bottom:2rem;}
+.rule-extra-title{font-weight:600;font-size:0.85rem;color:var(--gray600);margin-bottom:0.75rem;}
+.rule-case{margin-bottom:0.65rem;}
+.rule-case-label{font-size:0.82rem;font-weight:600;color:var(--p500);margin-bottom:0.15rem;}
+.rule-case-text{font-size:0.88rem;color:var(--gray600);line-height:1.5;}
+.rule-case-text strong{color:var(--gray800);font-weight:600;}
+
+/* EJERCICIOS */
+.exercise-items{display:flex;flex-direction:column;gap:1rem;}
+.exercise-item{background:var(--gray50);border:1.5px solid var(--gray200);border-radius:var(--radius);padding:1.25rem;}
+.exercise-sentence{font-size:0.95rem;color:var(--gray800);line-height:1.7;margin-bottom:0.75rem;font-weight:500;}
+.fill-input{border:none;border-bottom:2px solid var(--p300);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.95rem;color:var(--p700);font-weight:600;outline:none;min-width:80px;padding:0.1rem 0.25rem;transition:border-color 0.2s;}
+.fill-input:focus{border-color:var(--p600);}
+.fill-input.correct{border-color:var(--green);color:var(--green);}
+.fill-input.wrong{border-color:var(--red);color:var(--red);}
+.hint-text{font-size:0.8rem;color:var(--gray400);font-style:italic;}
+.answer-reveal{font-size:0.85rem;margin-top:0.5rem;padding:0.4rem 0.75rem;border-radius:var(--radius-sm);display:none;}
+.answer-reveal.correct-ans{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+.answer-reveal.wrong-ans{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);}
+.answer-reveal.show{display:block;}
+.mcq-options{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.75rem;}
+@media(max-width:480px){.mcq-options{grid-template-columns:1fr;}}
+.mcq-btn{padding:0.65rem 1rem;border-radius:var(--radius-sm);border:1.5px solid var(--gray200);background:var(--white);font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;cursor:pointer;color:var(--gray800);transition:all 0.18s;text-align:left;}
+.mcq-btn:hover:not(:disabled){border-color:var(--p300);background:var(--p50);}
+.mcq-btn.selected-correct{background:var(--green-bg);border-color:var(--green);color:#15803d;}
+.mcq-btn.selected-wrong{background:var(--red-bg);border-color:var(--red);color:#b91c1c;}
+.mcq-btn.reveal-correct{background:var(--green-bg);border-color:var(--green);color:#15803d;}
+.mcq-btn:disabled{cursor:default;}
+
+/* PRONUNCIACIÓN */
+.pronun-sentence{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--gray800);text-align:center;margin-bottom:0.5rem;}
+.pronun-phonetic{font-size:0.9rem;color:var(--p500);text-align:center;margin-bottom:1.5rem;font-style:italic;}
+.listen-btn{background:var(--p600);color:white;border:none;border-radius:50px;padding:0.75rem 1.75rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.2s;margin-bottom:1rem;}
+.listen-btn:hover{background:var(--p700);transform:scale(1.03);}
+.pronun-tips{display:flex;flex-direction:column;gap:0.6rem;}
+.pronun-tip{background:var(--p50);border:1px solid var(--p200);border-radius:var(--radius-sm);padding:0.65rem 1rem;font-size:0.85rem;color:var(--p700);}
+.speaking-anim{display:none;align-items:center;justify-content:center;gap:4px;height:24px;margin:0.5rem auto;}
+.speaking-anim.active{display:flex;}
+.speaking-anim span{width:4px;background:var(--p400);border-radius:2px;animation:soundwave 0.8s ease-in-out infinite;}
+.speaking-anim span:nth-child(1){height:8px;animation-delay:0s;}
+.speaking-anim span:nth-child(2){height:16px;animation-delay:0.1s;}
+.speaking-anim span:nth-child(3){height:24px;animation-delay:0.2s;}
+.speaking-anim span:nth-child(4){height:16px;animation-delay:0.3s;}
+.speaking-anim span:nth-child(5){height:8px;animation-delay:0.4s;}
+@keyframes soundwave{0%,100%{transform:scaleY(0.5);opacity:0.5;}50%{transform:scaleY(1);opacity:1;}}
+
+/* ORDENAR PALABRAS */
+.word-bank{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;min-height:42px;padding:0.5rem;background:var(--p50);border:1.5px dashed var(--p300);border-radius:var(--radius-sm);}
+.word-chip{padding:0.35rem 0.75rem;border-radius:20px;border:1.5px solid var(--p300);background:var(--white);color:var(--p700);font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.15s;user-select:none;}
+.word-chip:hover{background:var(--p100);transform:scale(1.05);}
+.word-chip.used{opacity:0.35;cursor:not-allowed;transform:none;}
+.answer-area{display:flex;flex-wrap:wrap;gap:0.5rem;min-height:42px;padding:0.5rem;background:var(--white);border:1.5px solid var(--gray200);border-radius:var(--radius-sm);margin-bottom:0.5rem;}
+.answer-chip{padding:0.35rem 0.75rem;border-radius:20px;border:1.5px solid var(--green);background:var(--green-bg);color:#15803d;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.15s;}
+.answer-chip:hover{background:#dcfce7;transform:scale(1.05);}
+
+/* TRADUCCIÓN */
+.translate-input{width:100%;border:1.5px solid var(--gray200);border-radius:var(--radius-sm);padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.92rem;color:var(--gray800);resize:vertical;min-height:80px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;margin-top:0.5rem;}
+.translate-input:focus{border-color:var(--p400);box-shadow:0 0 0 3px var(--p100);}
+
+/* NOTIFICACIÓN */
+.feedback-toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gray800);color:white;padding:0.7rem 1.5rem;border-radius:30px;font-size:0.88rem;font-weight:500;opacity:0;transition:all 0.3s;pointer-events:none;z-index:100;white-space:nowrap;max-width:90vw;text-align:center;}
+.feedback-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.feedback-toast.success{background:#15803d;}
+.feedback-toast.error{background:#b91c1c;}
+
+/* NAVEGACIÓN */
+.phase-nav{margin-top:auto;padding-top:2rem;display:flex;gap:0.75rem;justify-content:flex-end;flex-wrap:wrap;}
+.btn-check{background:var(--p600);color:white;border:none;border-radius:var(--radius);padding:0.8rem 1.75rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-check:hover{background:var(--p700);transform:translateY(-1px);}
+.btn-next{background:var(--p600);color:white;border:none;border-radius:var(--radius);padding:0.8rem 1.75rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.4rem;}
+.btn-next:hover{background:var(--p700);transform:translateY(-1px);}
+.btn-back-ghost{background:none;border:1.5px solid var(--gray200);border-radius:var(--radius);padding:0.8rem 1.25rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;color:var(--gray600);cursor:pointer;transition:all 0.2s;}
+.btn-back-ghost:hover{border-color:var(--p300);color:var(--p600);}
+.btn-clear-ghost{background:none;border:1.5px solid var(--gray200);border-radius:var(--radius-sm);padding:0.4rem 0.9rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;color:var(--gray600);cursor:pointer;transition:all 0.2s;}
+.btn-clear-ghost:hover{border-color:var(--red);color:var(--red);}
+
+/* PANTALLA FINAL */
+#screen-complete{flex-direction:column;align-items:center;justify-content:center;padding:2rem;background:var(--white);text-align:center;position:relative;overflow:hidden;}
+#screen-complete::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,var(--p100) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.complete-inner{position:relative;z-index:1;max-width:440px;}
+.complete-icon{width:72px;height:72px;background:var(--p600);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem;box-shadow:0 8px 30px rgba(124,58,237,0.35);}
+.complete-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--gray800);margin-bottom:0.5rem;}
+.complete-title em{color:var(--p600);font-style:italic;}
+.complete-sub{font-size:0.95rem;color:var(--gray600);line-height:1.65;margin-bottom:2rem;}
+.score-badge{display:inline-block;font-family:'DM Serif Display',serif;font-size:3rem;color:var(--p600);margin-bottom:1.5rem;}
+.complete-btns{display:flex;flex-direction:column;gap:0.75rem;align-items:center;}
+.btn-continue{width:260px;}
+.btn-outline{background:none;border:1.5px solid var(--gray200);border-radius:var(--radius);padding:0.8rem 1.75rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;color:var(--gray600);cursor:pointer;transition:all 0.2s;width:260px;}
+.btn-outline:hover{border-color:var(--p300);color:var(--p600);}
+.confetti-piece{position:fixed;pointer-events:none;z-index:999;animation:confetti-fall 3s ease-in forwards;}
+@keyframes confetti-fall{0%{transform:translateY(-10px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+/* STREAK / XP BAR */
+.xp-bar-wrap{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;background:var(--p50);border:1.5px solid var(--p200);border-radius:var(--radius);padding:0.75rem 1.25rem;}
+.xp-label{font-size:0.82rem;font-weight:600;color:var(--p600);white-space:nowrap;}
+.xp-bar{flex:1;height:8px;background:var(--p200);border-radius:4px;overflow:hidden;}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--p500),var(--p400));border-radius:4px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1);}
+.xp-pts{font-size:0.82rem;font-weight:700;color:var(--p600);white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA 1: BIENVENIDA -->
+<div class="screen active" id="screen-welcome">
+  <div class="welcome-inner">
+    <div class="brand"><div class="brand-dot"></div> Inglés A1–B1 <div class="brand-dot"></div></div>
+    <h1 class="welcome-heading">Aprende inglés,<br><em>a tu ritmo</em></h1>
+    <p class="welcome-sub">Una experiencia de aprendizaje personalizada para hispanohablantes. Gramática, vocabulario, pronunciación, escritura y mucho más — todo en un solo lugar. 🇬🇧</p>
+    <div class="name-form">
+      <input class="name-input" id="name-input" type="text" placeholder="¿Cómo te llamas?" autocomplete="off" maxlength="30" />
+      <button class="btn-primary" id="start-btn" onclick="startApp()" disabled>¡Empezar! →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA 2: CATEGORÍAS -->
+<div class="screen" id="screen-topics">
+  <div style="max-width:720px;width:100%;margin:0 auto;">
+    <div class="page-header">
+      <div class="greeting-name" id="greeting-name"></div>
+      <h2 class="page-title">¿Qué quieres<br><em>aprender hoy?</em></h2>
+      <p class="page-sub">Elige una categoría para explorar lecciones y ejercicios.</p>
+    </div>
+    <div class="xp-bar-wrap">
+      <span class="xp-label">⚡ Tu progreso</span>
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+      <span class="xp-pts" id="xp-pts">0 XP</span>
+    </div>
+    <div class="category-grid">
+      <div class="category-card" onclick="mostrarLecciones('gramatica')">
+        <span class="cat-icon">📐</span>
+        <div class="cat-title">Gramática</div>
+        <div class="cat-desc">Reglas y estructuras del idioma. Tiempos verbales, preguntas, negaciones y más.</div>
+        <div class="cat-count">8 lecciones disponibles</div>
+      </div>
+      <div class="category-card" onclick="mostrarLecciones('vocabulario')">
+        <span class="cat-icon">📖</span>
+        <div class="cat-title">Vocabulario</div>
+        <div class="cat-desc">Palabras y expresiones esenciales para conversaciones del día a día.</div>
+        <div class="cat-count">6 lecciones disponibles</div>
+      </div>
+      <div class="category-card" onclick="mostrarLecciones('pronunciacion')">
+        <span class="cat-icon">🗣️</span>
+        <div class="cat-title">Pronunciación</div>
+        <div class="cat-desc">Guías de pronunciación y frases para hablar con más confianza desde el primer día.</div>
+        <div class="cat-count">3 lecciones disponibles</div>
+      </div>
+      <div class="category-card" onclick="mostrarLecciones('lectura')">
+        <span class="cat-icon">📰</span>
+        <div class="cat-title">Comprensión lectora</div>
+        <div class="cat-desc">Textos cortos adaptados al nivel A1–B1 con preguntas de comprensión.</div>
+        <div class="cat-count">3 lecciones disponibles</div>
+      </div>
+      <div class="category-card" onclick="mostrarLecciones('escritura')">
+        <span class="cat-icon">✍️</span>
+        <div class="cat-title">Escritura</div>
+        <div class="cat-desc">Emails, mensajes y textos del día a día. ¡Aprende a escribir en inglés sin morir en el intento!</div>
+        <div class="cat-count">3 lecciones disponibles</div>
+      </div>
+      <div class="category-card" onclick="mostrarLecciones('expresiones')">
+        <span class="cat-icon">💬</span>
+        <div class="cat-title">Expresiones y phrasal verbs</div>
+        <div class="cat-desc">Los modismos y phrasal verbs más usados. Habla como un nativo, no como un robot traductor.</div>
+        <div class="cat-count">3 lecciones disponibles</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA 3: LISTA DE LECCIONES -->
+<div class="screen" id="screen-lessons">
+  <div style="max-width:720px;width:100%;margin:0 auto;">
+    <button class="back-btn" onclick="goTo('topics')">← Volver a las categorías</button>
+    <div class="page-header" style="text-align:left;">
+      <div class="greeting-name" id="category-label"></div>
+      <h2 class="page-title" id="category-title">Elige una lección</h2>
+    </div>
+    <div class="lessons-list" id="lessons-list"></div>
+  </div>
+</div>
+
+<!-- PANTALLA 4: LECCIÓN -->
+<div class="screen" id="screen-lesson">
+  <div class="lesson-header">
+    <button class="back-btn" style="margin:0;width:auto;" onclick="goTo('lessons')">← Lecciones</button>
+    <div class="lesson-progress-wrap">
+      <div class="lesson-progress-label" id="progress-label">Paso 1 de 6</div>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="progress-fill" style="width:16%"></div></div>
+    </div>
+    <div class="lesson-step-label" id="step-label">Regla</div>
+  </div>
+
+  <!-- FASE 0: REGLA -->
+  <div class="lesson-phase" id="phase-rule">
+    <div class="phase-badge">📖 La regla</div>
+    <h2 class="phase-title" id="rule-title"></h2>
+    <p class="phase-intro" id="rule-intro"></p>
+    <div class="rule-card" id="rule-formula-card"></div>
+    <div class="rule-extra" id="rule-extra-card"></div>
+    <div class="phase-nav">
+      <button class="btn-next" onclick="goPhase(1)">¡Empezar los ejercicios! →</button>
+    </div>
+  </div>
+
+  <!-- FASE 1: RELLENAR HUECOS -->
+  <div class="lesson-phase" id="phase-fill">
+    <div class="phase-badge">✏️ Ejercicio 1 — Rellena los huecos</div>
+    <h2 class="phase-title">Completa la frase</h2>
+    <p class="phase-intro">Usa la regla que acabas de aprender. Escribe la forma correcta en cada hueco. ¡Sin mirar atrás! (o sí, pero con disimulo 🙈)</p>
+    <div class="exercise-items" id="fill-items"></div>
+    <div class="phase-nav">
+      <button class="btn-back-ghost" onclick="goPhase(0)">← Ver la regla</button>
+      <button class="btn-check" onclick="checkFill()">Comprobar respuestas</button>
+      <button class="btn-next" id="fill-next" style="display:none" onclick="goPhase(2)">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- FASE 2: ORDENAR PALABRAS -->
+  <div class="lesson-phase" id="phase-order">
+    <div class="phase-badge">🔀 Ejercicio 2 — Ordena las palabras</div>
+    <h2 class="phase-title">Forma la frase correcta</h2>
+    <p class="phase-intro">Toca las palabras en el orden correcto para formar la frase. Si te equivocas, toca la palabra para quitarla. ¡Como un puzle, pero en inglés! 🧩</p>
+    <div class="exercise-items" id="order-items"></div>
+    <div class="phase-nav">
+      <button class="btn-back-ghost" onclick="goPhase(1)">← Anterior</button>
+      <button class="btn-check" onclick="checkOrder()">Comprobar respuestas</button>
+      <button class="btn-next" id="order-next" style="display:none" onclick="goPhase(3)">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- FASE 3: PRONUNCIACIÓN -->
+  <div class="lesson-phase" id="phase-pronun">
+    <div class="phase-badge">🎙️ Ejercicio 3 — Pronunciación</div>
+    <h2 class="phase-title">Escucha y repite</h2>
+    <p class="phase-intro">Pulsa el botón para escuchar cada frase en inglés. Repite en voz alta e intenta sonar más british que la reina Isabel. 👑</p>
+    <div class="exercise-items" id="pronun-items"></div>
+    <div class="phase-nav">
+      <button class="btn-back-ghost" onclick="goPhase(2)">← Anterior</button>
+      <button class="btn-next" onclick="goPhase(4)">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- FASE 4: COMPRENSIÓN ESCRITA -->
+  <div class="lesson-phase" id="phase-reading">
+    <div class="phase-badge">📖 Ejercicio 4 — Comprensión escrita</div>
+    <h2 class="phase-title">Lee y comprende</h2>
+    <p class="phase-intro">Lee el texto en inglés. ¡No te asustes! Recuerda que no necesitas entender cada palabra — solo el sentido general. ¡Tú puedes! 💪</p>
+    <div id="reading-text" style="background:var(--p50);border:1.5px solid var(--p200);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.8;color:var(--gray800);"></div>
+    <div class="exercise-items" id="reading-items"></div>
+    <div class="phase-nav">
+      <button class="btn-back-ghost" onclick="goPhase(3)">← Anterior</button>
+      <button class="btn-check" onclick="checkReading()">Comprobar respuestas</button>
+      <button class="btn-next" id="reading-next" style="display:none" onclick="goPhase(5)">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- FASE 5: TRADUCCIÓN -->
+  <div class="lesson-phase" id="phase-translate">
+    <div class="phase-badge">🔄 Ejercicio 5 — Traducción completa</div>
+    <h2 class="phase-title">Traduce al inglés</h2>
+    <p class="phase-intro">Traduce las frases al inglés. No hagas trampa con el Google Traductor — ¡tu cerebro es más interesante! 🧠✨</p>
+    <div class="exercise-items" id="translate-items"></div>
+    <div class="phase-nav">
+      <button class="btn-back-ghost" onclick="goPhase(4)">← Anterior</button>
+      <button class="btn-check" onclick="checkTranslate()">Comprobar respuestas</button>
+      <button class="btn-next" id="translate-next" style="display:none" onclick="finishLesson()">¡Terminar lección! 🎉</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA 5: RESULTADO FINAL -->
+<div class="screen" id="screen-complete">
+  <div class="complete-inner">
+    <div class="complete-icon" id="complete-icon">🎓</div>
+    <div class="score-badge" id="final-score">100%</div>
+    <h2 class="complete-title">¡Bien hecho, <em id="complete-name"></em>!</h2>
+    <p class="complete-sub" id="complete-msg"></p>
+    <div class="complete-btns">
+      <button class="btn-primary btn-continue" onclick="goTo('lessons')">Hacer otra lección →</button>
+      <button class="btn-outline" onclick="goTo('topics')">Volver a los temas</button>
+    </div>
+  </div>
+</div>
+
+<div class="feedback-toast" id="toast"></div>
+
+<script>
+let userName='',currentCategory='gramatica',currentLesson=null,currentPhase=0,totalScore=0,maxScore=0,totalXP=0;
+let orderState={};
+let respuestasLectura={}; // Initialize here, or ensure it's reset in iniciarLeccion
+
+// ===================== DATOS DE LECCIONES =====================
+const LECCIONES={
+  gramatica:[
+    // --- 1 ---
+    {id:'futuro-will',titulo:'El futuro con "will"',subtitulo:'Predicciones, decisiones espontáneas, ofrecimientos',nivel:'A2',
+     regla:{titulo:'El futuro: will + verbo',intro:'En inglés usamos <strong>will</strong> + el infinitivo del verbo (sin "to") para hablar del futuro — predicciones, decisiones espontáneas y ofrecimientos. Piensa en "will" como tu varita mágica del futuro. ✨',
+       formula:{estructura:'<span>Sujeto</span> + will + <span>verbo</span> (infinitivo)',negativa:"Sujeto + will not (won't) + verbo",pregunta:'Will + sujeto + verbo?'},
+       ejemplos:[{en:'It will rain tomorrow.',es:'Mañana lloverá.'},{en:"I won't go to the party.",es:'No iré a la fiesta.'},{en:'Will you help me?',es:'¿Me ayudarás?'}],
+       extra:{titulo:'¿Cuándo usamos "will"?',casos:[
+         {etiqueta:'🔮 Predicción',texto:'Crees que algo <strong>ocurrirá</strong> en el futuro. "The weather will be sunny."'},
+         {etiqueta:'⚡ Decisión espontánea',texto:'Decides <strong>en el momento</strong> de hablar. "I\'ll have the salad, please."'},
+         {etiqueta:'🤝 Ofrecimiento o promesa',texto:'Te ofreces a hacer algo. "I\'ll carry that for you."'}]}},
+     rellenar:[
+       {frase:"She ___ (travel) to London next summer.",respuesta:'will travel',pista:'will + infinitivo'},
+       {frase:"I ___ (not / eat) meat anymore.",respuesta:"won't eat",pista:"won't + infinitivo"},
+       {frase:"___ (you / come) to the party?",respuesta:'Will you come',pista:'Will + sujeto + infinitivo'},
+       {frase:"They think it ___ (be) cold tonight.",respuesta:'will be',pista:'will + be'}],
+     ordenar:[
+       {palabras:['will','she','London','visit','next','year'],respuesta:'she will visit London next year'},
+       {palabras:["won't","I","tomorrow","work"],respuesta:"I won't work tomorrow"},
+       {palabras:['be','will','it','sunny','tomorrow?'],respuesta:'will it be sunny tomorrow?'}],
+     pronunciacion:[
+       {frase:"I'll be there at eight.",fonetica:"/aɪl biː ðɛr ət eɪt/",consejo:"'I'll' suena como una sola palabra corta — no como 'I will'."},
+       {frase:"It won't rain tomorrow.",fonetica:"/ɪt woʊnt reɪn təˈmɒrəʊ/",consejo:"'Won't' — la 'o' suena como en 'oh'."},
+       {frase:"Will you help me?",fonetica:"/wɪl juː hɛlp miː/",consejo:"Enfatiza 'help' — es la palabra más importante."}],
+     comprension:{
+       texto:`<strong>Una postal del futuro</strong><br><br>¡Hola Sofía! Te escribo desde el aeropuerto. Mi vuelo <strong>will leave</strong> en dos horas. ¡Estoy emocionada! La semana que viene <strong>will visit</strong> Nueva York por primera vez. <strong>Will stay</strong> en un hotel cerca de Central Park. Mi amiga Ana <strong>will come</strong> conmigo. <strong>Won't have</strong> mucho dinero, pero <strong>will have</strong> un tiempo maravilloso. ¿<strong>Will</strong> you visit us someday?<br><br>— Julia`,
+       preguntas:[
+         {pregunta:'¿Desde dónde escribe Julia?',opciones:['Nueva York','El aeropuerto','Un hotel','Central Park'],correcta:1},
+         {pregunta:'¿Dónde se alojará Julia?',opciones:['En casa de una amiga','Cerca de Times Square','Cerca de Central Park','En el aeropuerto'],correcta:2},
+         {pregunta:'¿Viajará Julia sola?',opciones:['Sí','No, con Ana','No, con Sofía','No se sabe'],correcta:1}]},
+     traduccion:[
+       {es:'Mañana estudiaré inglés durante una hora.',respuesta:'Tomorrow I will study English for one hour.'},
+       {es:'Ella no irá al trabajo la semana que viene.',respuesta:"She won't go to work next week."},
+       {es:'¿Vendrás a mi cumpleaños?',respuesta:'Will you come to my birthday?'},
+       {es:'Creo que lloverá esta tarde.',respuesta:'I think it will rain this afternoon.'}]},
+
+    // --- 2 ---
+    {id:'presente-simple',titulo:'El presente simple',subtitulo:'Hábitos, rutinas y hechos generales',nivel:'A1',
+     regla:{titulo:'El presente simple (Present Simple)',intro:'Usamos el <strong>presente simple</strong> para hablar de hábitos, rutinas y verdades generales. Es uno de los tiempos más importantes del inglés. ¡Lo usarás en el 80% de tus conversaciones!',
+       formula:{estructura:'<span>Sujeto</span> + verbo (+ <strong>-s</strong> para he/she/it)',negativa:"Sujeto + do/does + not + verbo",pregunta:'Do/Does + sujeto + verbo?'},
+       ejemplos:[{en:'I drink coffee every morning.',es:'Tomo café cada mañana.'},{en:"She doesn't like spicy food.",es:'A ella no le gusta la comida picante.'},{en:'Do you speak Spanish?',es:'¿Hablas español?'}],
+       extra:{titulo:'Reglas clave',casos:[
+         {etiqueta:'📌 He / She / It',texto:'Añade <strong>-s</strong> o <strong>-es</strong> al verbo. "He work<strong>s</strong>. She watch<strong>es</strong>."'},
+         {etiqueta:'❌ Negativas',texto:'Usa <strong>don\'t</strong> (I/you/we/they) o <strong>doesn\'t</strong> (he/she/it).'},
+         {etiqueta:'❓ Preguntas',texto:'Usa <strong>do</strong> (I/you/we/they) o <strong>does</strong> (he/she/it) al principio.'}]}},
+     rellenar:[
+       {frase:'She ___ (work) at a hospital.',respuesta:'works',pista:'he/she/it → añade -s'},
+       {frase:"They ___ (not / watch) TV in the morning.",respuesta:"don't watch",pista:"they → don't"},
+       {frase:'___ (he / speak) French?',respuesta:'Does he speak',pista:'he → Does'},
+       {frase:'The sun ___ (rise) in the east.',respuesta:'rises',pista:'verdad general → +s'}],
+     ordenar:[
+       {palabras:['every','she','coffee','drinks','morning'],respuesta:'she drinks coffee every morning'},
+       {palabras:["don't","I","mornings","like"],respuesta:"I don't like mornings"},
+       {palabras:['speak','he','English?','does'],respuesta:'does he speak English?'}],
+     pronunciacion:[
+       {frase:"She works at a hospital.",fonetica:"/ʃiː wɜːrks æt ə ˈhɒspɪtl/",consejo:"'Works' — la 'or' suena como la 'ur' de 'fur'."},
+       {frase:"They don't watch TV.",fonetica:"/ðeɪ doʊnt wɒtʃ ˌtiːˈviː/",consejo:"'Don't' se enfatiza — lleva el significado negativo."},
+       {frase:"Does she speak French?",fonetica:"/dʌz ʃiː spiːk frɛntʃ/",consejo:"'Does' es corto y débil — 'she' y 'speak' llevan el acento."}],
+     comprension:{
+       texto:`<strong>Mi rutina diaria</strong><br><br>Mi nombre es Carlos. Me <strong>wake up</strong> a las 7 cada día. No <strong>eat</strong> en casa — normalmente <strong>drink</strong> un café en la cafetería de mi oficina. <strong>Work</strong> de 9 a 6. Después del trabajo, <strong>go</strong> al gimnasio tres veces a la semana. Mi hermana <strong>lives</strong> cerca y <strong>have</strong> cena juntos los viernes. ¡Ella no <strong>cook</strong>, así que siempre <strong>order</strong> pizza!`,
+       preguntas:[
+         {pregunta:'¿A qué hora se despierta Carlos?',opciones:['A las 6','A las 7','A las 8','A las 9'],correcta:1},
+         {pregunta:'¿Dónde desayuna Carlos?',opciones:['En casa','En el gimnasio','En una cafetería','En casa de su hermana'],correcta:2},
+         {pregunta:'¿Sabe cocinar la hermana de Carlos?',opciones:['Sí, muy bien','No, no cocina','No se sabe','Sí, los viernes'],correcta:1}]},
+     traduccion:[
+       {es:'Mi madre trabaja en una escuela.',respuesta:'My mother works in a school.'},
+       {es:'No me gusta el café.',respuesta:"I don't like coffee."},
+       {es:'¿Hablas inglés?',respuesta:'Do you speak English?'},
+       {es:'Él no vive en Madrid.',respuesta:"He doesn't live in Madrid."}]},
+
+    // --- 3 ---
+    {id:'pasado-simple',titulo:'El pasado simple (Past Simple)',subtitulo:'Contar lo que ocurrió — verbos regulares e irregulares',nivel:'A2',
+     regla:{titulo:'El pasado simple (Past Simple)',intro:'Usamos el <strong>pasado simple</strong> para hablar de acciones <em>completadas</em> en el pasado. ¡Es el tiempo del "érase una vez"! Los verbos regulares añaden <strong>-ed</strong>; los irregulares... hacen lo que quieren. 😅',
+       formula:{estructura:'<span>Sujeto</span> + verbo pasado (o verbo + -ed)',negativa:"Sujeto + did not (didn't) + verbo (infinitivo)",pregunta:'Did + sujeto + verbo (infinitivo)?'},
+       ejemplos:[{en:'I watched a film last night.',es:'Vi una película anoche.'},{en:"She didn't go to the party.",es:'Ella no fue a la fiesta.'},{en:'Did you call him?',es:'¿Le llamaste?'}],
+       extra:{titulo:'Verbos irregulares imprescindibles',casos:[
+         {etiqueta:'📋 Los más usados',texto:'<strong>go→went, have→had, see→saw, come→came, get→got, make→made, say→said, know→knew</strong>'},
+         {etiqueta:'📌 Pronunciación de -ed',texto:'"Worked" = /wɜːrkt/ — "Played" = /pleɪd/ — "Wanted" = /ˈwɒntɪd/"'},
+         {etiqueta:'❌ Negativa',texto:'Usa <strong>didn\'t + infinitivo</strong>. NUNCA "She didn\'t went" — correcto: "She didn\'t go"'}]}},
+     rellenar:[
+       {frase:'Last year she ___ (visit) her grandparents in Seville.',respuesta:'visited',pista:'verbo regular → +ed'},
+       {frase:"I ___ (not / know) the answer.",respuesta:"didn't know",pista:"didn't + infinitivo"},
+       {frase:'___ (you / see) the match yesterday?',respuesta:'Did you see',pista:'Did + sujeto + infinitivo'},
+       {frase:'He ___ (go) to the gym this morning.',respuesta:'went',pista:'go → went (irregular)'}],
+     ordenar:[
+       {palabras:['she','yesterday','visited','the','museum'],respuesta:'she visited the museum yesterday'},
+       {palabras:["didn't","I","call","him"],respuesta:"I didn't call him"},
+       {palabras:['did','see','the','you','film?'],respuesta:'did you see the film?'}],
+     pronunciacion:[
+       {frase:"She visited her grandmother.",fonetica:"/ʃiː ˈvɪzɪtɪd hɜː ˈɡrænmʌðər/",consejo:"'Visited' tiene 3 sílabas: VIS-it-id. No digas 'visit-ed' con dos sílabas al final."},
+       {frase:"Did you go to the party?",fonetica:"/dɪd juː ɡəʊ tə ðə ˈpɑːrtiː/",consejo:"'Did you' seguido rápido suena como 'didja' en inglés informal."},
+       {frase:"I didn't know that.",fonetica:"/aɪ ˈdɪdnt nəʊ ðæt/",consejo:"'Didn't' — la 't' final casi no se pronuncia en inglés coloquial."}],
+     comprension:{
+       texto:`<strong>Un fin de semana memorable</strong><br><br>Last weekend, Ana and her friend Tom <strong>went</strong> to Barcelona. They <strong>took</strong> the AVE from Madrid and <strong>arrived</strong> in two hours. First, they <strong>visited</strong> the Sagrada Família — it <strong>was</strong> incredible! Then they <strong>had</strong> lunch near the beach. Ana <strong>ordered</strong> paella and Tom <strong>tried</strong> gazpacho for the first time. In the evening, they <strong>walked</strong> along Las Ramblas. Tom <strong>bought</strong> a souvenir but <strong>didn't find</strong> his keys for 20 minutes — they <strong>were</strong> in his jacket! They <strong>came</strong> back on Sunday night, tired but very happy.`,
+       preguntas:[
+         {pregunta:'¿Cómo viajaron Ana y Tom a Barcelona?',opciones:['En avión','En coche','En AVE','En autobús'],correcta:2},
+         {pregunta:'¿Qué comió Tom?',opciones:['Paella','Gazpacho','Tortilla','Bocadillo'],correcta:1},
+         {pregunta:'¿Qué le pasó a Tom en Las Ramblas?',opciones:['Perdió su cartera','No encontró sus llaves durante un rato','Le robaron el móvil','Se perdió'],correcta:1}]},
+     traduccion:[
+       {es:'Ayer fui al cine con mis amigos.',respuesta:'Yesterday I went to the cinema with my friends.'},
+       {es:'Ella no llamó ayer.',respuesta:"She didn't call yesterday."},
+       {es:'¿Qué hiciste el fin de semana?',respuesta:'What did you do at the weekend?'},
+       {es:'Vimos una película muy buena.',respuesta:'We saw a very good film.'}]},
+
+    // --- 4 ---
+    {id:'presente-continuo',titulo:'El presente continuo',subtitulo:'Lo que está pasando ahora mismo',nivel:'A2',
+     regla:{titulo:'El presente continuo (Present Continuous)',intro:'Usamos el <strong>presente continuo</strong> para hablar de acciones que están ocurriendo <em>en este momento</em> o en un período temporal cercano. Es el tiempo del "¡ahora mismo!".',
+       formula:{estructura:'<span>Sujeto</span> + am/is/are + <span>verbo + -ing</span>',negativa:"Sujeto + am/is/are + not + verbo-ing",pregunta:'Am/Is/Are + sujeto + verbo-ing?'},
+       ejemplos:[{en:'I am studying English right now.',es:'Estoy estudiando inglés ahora mismo.'},{en:"She isn't watching TV.",es:'Ella no está viendo la televisión.'},{en:'Are you listening to me?',es:'¿Me estás escuchando?'}],
+       extra:{titulo:'Casos especiales con -ing',casos:[
+         {etiqueta:'✂️ Dobla la consonante',texto:'Si el verbo acaba en consonante-vocal-consonante: <strong>run→running, sit→sitting, get→getting</strong>'},
+         {etiqueta:'🔇 Quita la -e final',texto:'Si el verbo acaba en -e: <strong>make→making, come→coming, write→writing</strong>'},
+         {etiqueta:'📅 Planes futuros',texto:'También se usa para planes: "I\'m meeting friends tonight." (= Quedo con amigos esta noche.)'}]}},
+     rellenar:[
+       {frase:'Look! The dog ___ (eat) my homework!',respuesta:'is eating',pista:'he/she/it → is + -ing'},
+       {frase:"We ___ (not / listen) to you right now.",respuesta:"aren't listening",pista:"we → aren't + -ing"},
+       {frase:'___ (she / work) from home today?',respuesta:'Is she working',pista:'Is + she + verbo-ing'},
+       {frase:'They ___ (run) a marathon this weekend.',respuesta:'are running',pista:'they → are + run → running (dobla)'}],
+     ordenar:[
+       {palabras:['is','she','now','singing'],respuesta:'she is singing now'},
+       {palabras:["aren't","they","today","working"],respuesta:"they aren't working today"},
+       {palabras:['listening','you','are','me?','to'],respuesta:'are you listening to me?'}],
+     pronunciacion:[
+       {frase:"What are you doing?",fonetica:"/wɒt ɑːr juː ˈduːɪŋ/",consejo:"En inglés rápido suena como 'whatcha doin'? — pero primero aprende la forma correcta."},
+       {frase:"I'm working from home.",fonetica:"/aɪm ˈwɜːrkɪŋ frɒm həʊm/",consejo:"'I'm' es una contracción rápida — 'I am' se usa en frases formales o enfáticas."},
+       {frase:"She isn't coming tonight.",fonetica:"/ʃiː ˈɪznt ˈkʌmɪŋ təˈnaɪt/",consejo:"'Isn't' — la 't' al final es suave, casi inaudible."}],
+     comprension:{
+       texto:`<strong>Una mañana caótica en casa</strong><br><br>It's 8 o'clock in the Martínez house. Total chaos! Dad <strong>is making</strong> breakfast but <strong>is talking</strong> on the phone at the same time. The toast <strong>is burning</strong>! Mum <strong>is getting</strong> dressed but <strong>can't find</strong> her keys. The dog <strong>is barking</strong> at the cat. The cat <strong>is sitting</strong> on the laptop. Little sister Lucía <strong>is crying</strong> because she <strong>doesn't want</strong> to go to school. And big brother Miguel? He <strong>is still sleeping</strong>. "Miguel! <strong>Are you listening</strong>?" "Yes, mum, <strong>I'm coming</strong>!"`,
+       preguntas:[
+         {pregunta:'¿Qué está haciendo papá?',opciones:['Durmiendo','Haciendo el desayuno y hablando por teléfono','Buscando las llaves','Viendo la tele'],correcta:1},
+         {pregunta:'¿Dónde está el gato?',opciones:['En el jardín','En el sofá','En el portátil','Corriendo'],correcta:2},
+         {pregunta:'¿Por qué llora Lucía?',opciones:['Tiene hambre','No quiere ir al colegio','El perro la asustó','No encuentra sus zapatos'],correcta:1}]},
+     traduccion:[
+       {es:'Estoy aprendiendo inglés y me encanta.',respuesta:'I am learning English and I love it.'},
+       {es:'¿Qué estás haciendo ahora mismo?',respuesta:'What are you doing right now?'},
+       {es:'No están trabajando hoy.',respuesta:"They aren't working today."},
+       {es:'Mi hermano está durmiendo todavía.',respuesta:'My brother is still sleeping.'}]},
+
+    // --- 5 ---
+    {id:'comparativos',titulo:'Comparativos y superlativos',subtitulo:'Más grande, el más rápido, tan bueno como...',nivel:'A2',
+     regla:{titulo:'Comparativos y superlativos',intro:'En inglés, para comparar cosas usamos <strong>comparativos</strong> (-er / more) y para hablar del extremo usamos <strong>superlativos</strong> (-est / the most). ¡Es la guerra de los adjetivos! ⚔️',
+       formula:{estructura:'Comparativo: <span>adjetivo + -er</span> / <span>more + adjetivo</span> + than',negativa:'Superlativo: the + <span>adjetivo + -est</span> / <span>the most + adjetivo</span>',pregunta:'Igual: <span>as + adjetivo + as</span>'},
+       ejemplos:[{en:'Spanish is easier than Chinese.',es:'El español es más fácil que el chino.'},{en:'Mount Everest is the highest mountain.',es:'El Everest es la montaña más alta.'},{en:"I'm not as tall as my brother.",es:'No soy tan alto como mi hermano.'}],
+       extra:{titulo:'¿Cuándo uso -er y cuándo more?',casos:[
+         {etiqueta:'📏 Adjetivos cortos (1-2 sílabas)',texto:'Añade <strong>-er / -est</strong>: fast→faster→fastest, nice→nicer→nicest'},
+         {etiqueta:'📚 Adjetivos largos (3+ sílabas)',texto:'Usa <strong>more / the most</strong>: more interesting, the most beautiful'},
+         {etiqueta:'⚠️ Irregulares',texto:'<strong>good→better→the best / bad→worse→the worst / far→farther→the farthest</strong>'}]}},
+     rellenar:[
+       {frase:'This film is ___ (interesting) than the last one.',respuesta:'more interesting',pista:'3 sílabas → more...'},
+       {frase:"My car is ___ (fast) than yours.",respuesta:'faster',pista:'1 sílaba → +er'},
+       {frase:'She is the ___ (good) student in the class.',respuesta:'best',pista:'irregular: good → best'},
+       {frase:'This hotel is ___ (bad) than the other one.',respuesta:'worse',pista:'irregular: bad → worse'}],
+     ordenar:[
+       {palabras:['than','English','is','easier','German'],respuesta:'English is easier than German'},
+       {palabras:['the','she','student','is','best'],respuesta:'she is the best student'},
+       {palabras:['tall','as','I','as','am','you'],respuesta:'I am as tall as you'}],
+     pronunciacion:[
+       {frase:"She's much better than me.",fonetica:"/ʃiːz mʌtʃ ˈbɛtər ðæn miː/",consejo:"'Better' — la 'tt' en inglés americano suena casi como una 'd' rápida."},
+       {frase:"That's the most beautiful city I've ever seen.",fonetica:"/ðæts ðə moʊst ˈbjuːtɪfəl ˈsɪti aɪv ˈɛvər siːn/",consejo:"Acentúa 'beautiful' y 'seen'. El resto fluye rápido."},
+       {frase:"Is it farther than the station?",fonetica:"/ɪz ɪt ˈfɑːrðər ðæn ðə ˈsteɪʃən/",consejo:"'Farther' — la 'th' es el sonido dental /ð/ — como en 'the'."}],
+     comprension:{
+       texto:`<strong>¿Cuál es la mejor ciudad?</strong><br><br>My friends and I always argue about cities. Tom thinks London is <strong>more exciting</strong> than Madrid. But María says Madrid is <strong>friendlier</strong> than London, and the food is <strong>much better</strong>! Tom admits that London is <strong>more expensive</strong> — in fact, it's one of <strong>the most expensive</strong> cities in the world. María says the weather in Madrid is <strong>hotter</strong> in summer but also <strong>sunnier</strong> than in London. "London is <strong>wetter</strong>," she laughs. Tom agrees. "But our museums are <strong>the best</strong>!" María smiles: "Well, our tapas are <strong>the tastiest</strong>!" The debate continues…`,
+       preguntas:[
+         {pregunta:'¿Qué dice María sobre la comida en Madrid?',opciones:['Es igual que en Londres','Es peor','Es mucho mejor','No le gusta'],correcta:2},
+         {pregunta:'Según el texto, ¿cuál es una de las ciudades más caras del mundo?',opciones:['Madrid','París','Londres','Nueva York'],correcta:2},
+         {pregunta:'¿Qué es "wetter" según el texto?',opciones:['Madrid','Barcelona','Londres','Ninguna'],correcta:2}]},
+     traduccion:[
+       {es:'El inglés es más fácil que el japonés.',respuesta:'English is easier than Japanese.'},
+       {es:'Es el mejor restaurante de la ciudad.',respuesta:"It's the best restaurant in the city."},
+       {es:'Mi piso es más pequeño que el tuyo.',respuesta:'My flat is smaller than yours.'},
+       {es:'Ella habla inglés tan bien como un nativo.',respuesta:'She speaks English as well as a native.'}]},
+
+    // --- 6 ---
+    {id:'modales',titulo:'Verbos modales: can, must, should',subtitulo:'Habilidad, obligación y consejo',nivel:'A2',
+     regla:{titulo:'Verbos modales esenciales',intro:'Los verbos <strong>modales</strong> añaden matices al verbo principal: habilidad, obligación, permiso, consejo... ¡Son los superheroes de la gramática inglesa! 🦸',
+       formula:{estructura:'<span>Sujeto</span> + modal + <span>verbo infinitivo</span>',negativa:"can't / mustn't / shouldn't + verbo",pregunta:'Can/Must/Should + sujeto + verbo?'},
+       ejemplos:[{en:"I can swim but I can't drive.",es:'Sé nadar pero no sé conducir.'},{en:'You must wear a seatbelt.',es:'Debes ponerte el cinturón.'},{en:'You should drink more water.',es:'Deberías beber más agua.'}],
+       extra:{titulo:'Diferencias clave',casos:[
+         {etiqueta:'💪 CAN',texto:'Habilidad o posibilidad. "She <strong>can</strong> speak 4 languages." — "Can I use your phone?"'},
+         {etiqueta:'🚨 MUST',texto:'Obligación fuerte o necesidad. "You <strong>must</strong> stop at a red light."'},
+         {etiqueta:'💡 SHOULD',texto:'Consejo o recomendación. "You <strong>should</strong> try the paella here!"'}]}},
+     rellenar:[
+       {frase:'She ___ speak three languages — it\'s impressive!',respuesta:'can',pista:'habilidad'},
+       {frase:'You ___ smoke in here. It\'s prohibited.',respuesta:"mustn't",pista:'prohibición estricta'},
+       {frase:'You look tired. You ___ go to bed earlier.',respuesta:'should',pista:'consejo'},
+       {frase:'___ I sit here? Is this seat taken?',respuesta:'Can',pista:'petición de permiso'}],
+     ordenar:[
+       {palabras:['swim','can','she','really','well'],respuesta:'she can swim really well'},
+       {palabras:['eat','you','shouldn\'t','so','much','sugar'],respuesta:"you shouldn't eat so much sugar"},
+       {palabras:['I','passport?','my','use','can'],respuesta:'can I use my passport?'}],
+     pronunciacion:[
+       {frase:"You should try it!",fonetica:"/juː ʃʊd traɪ ɪt/",consejo:"'Should' — la 'l' es muda. Suena /ʃʊd/, no /ʃuːld/."},
+       {frase:"She can't come tonight.",fonetica:"/ʃiː kɑːnt kʌm təˈnaɪt/",consejo:"En inglés británico 'can't' tiene la 'a' larga: /kɑːnt/. En americano: /kænt/."},
+       {frase:"You must be kidding!",fonetica:"/juː mʌst biː ˈkɪdɪŋ/",consejo:"'Must' en frases de sorpresa suena enfático — acentúa la 'must'."}],
+     comprension:{
+       texto:`<strong>Normas del piso compartido</strong><br><br>Welcome to the flat! Here are some rules. You <strong>can</strong> use the kitchen anytime, but you <strong>must</strong> wash your dishes after cooking. You <strong>shouldn't</strong> leave dirty plates in the sink — it drives everyone crazy! You <strong>can</strong> invite friends, but they <strong>can't</strong> stay more than two nights. Noise: you <strong>mustn't</strong> play loud music after 11pm. If you have a problem, you <strong>should</strong> talk to the other flatmates — don't leave notes, it's passive-aggressive. You <strong>should</strong> also buy your own milk. Seriously. We <strong>can't</strong> stress this enough. Good luck!`,
+       preguntas:[
+         {pregunta:'¿Qué DEBES hacer después de cocinar?',opciones:['Barrer el suelo','Lavar tus platos','Comprar leche','Hablar con tus compañeros'],correcta:1},
+         {pregunta:'¿Pueden quedarse los amigos más de dos noches?',opciones:['Sí','No','Solo los fines de semana','Depende'],correcta:1},
+         {pregunta:'¿Hasta qué hora puedes poner música alta?',opciones:['Hasta las 10','Hasta las 11','Hasta las 12','Cuando quieras'],correcta:1}]},
+     traduccion:[
+       {es:'¿Puedes ayudarme con esto?',respuesta:'Can you help me with this?'},
+       {es:'Deberías ir al médico.',respuesta:'You should go to the doctor.'},
+       {es:'No debes usar el móvil en clase.',respuesta:"You mustn't use your phone in class."},
+       {es:'No sé conducir pero sé montar en bici.',respuesta:"I can't drive but I can ride a bike."}]},
+
+    // --- 7 ---
+    {id:'condicional-1',titulo:'El primer condicional',subtitulo:'Si + presente → will (situaciones reales y posibles)',nivel:'B1',
+     regla:{titulo:'El primer condicional (First Conditional)',intro:'Usamos el <strong>primer condicional</strong> para hablar de situaciones <em>reales y posibles</em> en el futuro. Básicamente: "si pasa X, entonces pasará Y." ¡La gramática de los planes con plan B! 😄',
+       formula:{estructura:'<span>If</span> + presente simple, <span>will</span> + infinitivo',negativa:"If + sujeto + don't/doesn't..., won't + verbo",pregunta:'What will happen if + sujeto + verbo?'},
+       ejemplos:[{en:'If it rains, I will take an umbrella.',es:'Si llueve, cogeré un paraguas.'},{en:"If you study, you'll pass the exam.",es:'Si estudias, aprobarás el examen.'},{en:"If we don't hurry, we'll miss the train.",es:'Si no nos damos prisa, perderemos el tren.'}],
+       extra:{titulo:'Puntos importantes',casos:[
+         {etiqueta:'📌 Orden de las cláusulas',texto:'Puedes poner la cláusula "if" al principio o al final. "I\'ll call you if I\'m late." = "If I\'m late, I\'ll call you."'},
+         {etiqueta:'⚠️ Presente, no futuro',texto:'Después de "if" siempre va <strong>presente</strong>: "If it <strong>rains</strong>" — NUNCA "if it will rain"'},
+         {etiqueta:'💬 Unless = if not',texto:'"Unless you hurry, you\'ll miss the bus." = "If you don\'t hurry, you\'ll miss the bus."'}]}},
+     rellenar:[
+       {frase:'If you ___ (eat) more vegetables, you will feel better.',respuesta:'eat',pista:'después de "if" → presente simple'},
+       {frase:"If it ___ (be) sunny tomorrow, we'll go to the beach.",respuesta:'is',pista:'after "if" → present simple'},
+       {frase:"She ___ (not / pass) the test if she doesn't study.",respuesta:"won't pass",pista:"resultado → won't + infinitivo"},
+       {frase:"If I find his number, I ___ (call) him.",respuesta:"'ll call",pista:"resultado → 'll + infinitivo"}],
+     ordenar:[
+       {palabras:['rains','if','it','an','I\'ll','take','umbrella'],respuesta:"if it rains I'll take an umbrella"},
+       {palabras:['miss','we\'ll','train','the','we','don\'t','hurry','if'],respuesta:"if we don't hurry we'll miss the train"},
+       {palabras:['study','pass','you\'ll','if','you','the','exam'],respuesta:"if you study you'll pass the exam"}],
+     pronunciacion:[
+       {frase:"If it rains, I'll stay at home.",fonetica:"/ɪf ɪt reɪnz aɪl steɪ æt həʊm/",consejo:"'I'll' es muy corto — suena como 'ayl'. Practica hasta que fluya."},
+       {frase:"We'll miss the train if we're late.",fonetica:"/wiːl mɪs ðə treɪn ɪf wɪər leɪt/",consejo:"La coma oral entre las dos cláusulas es una pausa pequeña y natural."},
+       {frase:"What will you do if you lose?",fonetica:"/wɒt wɪl juː duː ɪf juː luːz/",consejo:"'Will you' en inglés rápido suena como 'willya' — pero primero domina la forma estándar."}],
+     comprension:{
+       texto:`<strong>El gran plan</strong><br><br>"OK team," says the manager. "If we <strong>win</strong> tonight, we <strong>will go</strong> to the final. If we <strong>lose</strong>, the season <strong>will end</strong>. No pressure!" The players look nervous. "If you <strong>play</strong> your best, I <strong>will be</strong> proud of you, whatever happens. But if we <strong>win</strong>... I <strong>'ll buy</strong> you all pizza!" The team cheers. "If it <strong>rains</strong>, the pitch <strong>will be</strong> slippery, so be careful. And if someone <strong>gets</strong> injured, <strong>don't panic</strong> — we have a plan." The captain stands up: "If we <strong>work together</strong>, we <strong>will do</strong> this!" Everyone shouts: "YES!"`,
+       preguntas:[
+         {pregunta:'¿Qué pasará si ganan esta noche?',opciones:['Termina la temporada','Van a la final','El manager compra pizza','Juegan mañana'],correcta:1},
+         {pregunta:'¿Qué promete el manager si ganan?',opciones:['Un viaje','Pizza','Un día libre','Nada'],correcta:1},
+         {pregunta:'¿Por qué deben tener cuidado si llueve?',opciones:['Se mojarán','El campo estará resbaladizo','No podrán jugar','Los árbitros cancelarán el partido'],correcta:1}]},
+     traduccion:[
+       {es:'Si hace buen tiempo, iremos a la playa.',respuesta:"If the weather is nice, we'll go to the beach."},
+       {es:'Si no estudias, suspenderás el examen.',respuesta:"If you don't study, you'll fail the exam."},
+       {es:'¿Qué harás si pierdes el trabajo?',respuesta:'What will you do if you lose your job?'},
+       {es:'Si me llamas, te explicaré todo.',respuesta:"If you call me, I'll explain everything."}]},
+
+    // --- 8 ---
+    {id:'present-perfect',titulo:'El presente perfecto',subtitulo:'Have + participio — experiencias y acciones recientes',nivel:'B1',
+     regla:{titulo:'El presente perfecto (Present Perfect)',intro:'Usamos el <strong>presente perfecto</strong> cuando el pasado tiene conexión con el presente. Es el tiempo misterioso que confunde a todos los hispanohablantes... ¡pero tú lo vas a dominar! 🏆',
+       formula:{estructura:'<span>Sujeto</span> + have/has + <span>participio pasado</span>',negativa:"Sujeto + haven't/hasn't + participio",pregunta:'Have/Has + sujeto + participio?'},
+       ejemplos:[{en:"I've never been to Japan.",es:'Nunca he estado en Japón.'},{en:'She has just finished her homework.',es:'Ella acaba de terminar sus deberes.'},{en:'Have you ever tried sushi?',es:'¿Has probado el sushi alguna vez?'}],
+       extra:{titulo:'Palabras clave del presente perfecto',casos:[
+         {etiqueta:'✅ Ever / Never',texto:'Para preguntar o hablar de experiencias: "Have you <strong>ever</strong> eaten octopus?" — "I\'ve <strong>never</strong> tried it."'},
+         {etiqueta:'⏰ Just / Already / Yet',texto:'"I\'ve <strong>just</strong> arrived." — "She\'s <strong>already</strong> left." — "Haven\'t you finished <strong>yet</strong>?"'},
+         {etiqueta:'⚠️ No con fechas concretas',texto:'Con fechas exactas, usa Past Simple: "I went to Paris <strong>last year</strong>." (No: "I have gone last year")'}]}},
+     rellenar:[
+       {frase:"I ___ (never / eat) kangaroo meat.",respuesta:"'ve never eaten",pista:"have + never + participio"},
+       {frase:'She ___ (just / finish) her presentation.',respuesta:'has just finished',pista:'has + just + participio'},
+       {frase:'___ (you / ever / be) to New York?',respuesta:'Have you ever been',pista:'Have + sujeto + ever + participio'},
+       {frase:"They ___ (not / arrive) yet.",respuesta:"haven't arrived",pista:"haven't + participio"}],
+     ordenar:[
+       {palabras:['been','I\'ve','to','never','Japan'],respuesta:"I've never been to Japan"},
+       {palabras:['finished','she','has','just','homework','her'],respuesta:'she has just finished her homework'},
+       {palabras:['you','sushi?','ever','have','tried'],respuesta:'have you ever tried sushi?'}],
+     pronunciacion:[
+       {frase:"Have you ever been to London?",fonetica:"/hæv juː ˈɛvər bɪn tə ˈlʌndən/",consejo:"'Have you' en inglés rápido suena como 'havya'. 'Ever' — la 'r' al final casi no se pronuncia en inglés británico."},
+       {frase:"I've just finished!",fonetica:"/aɪv dʒʌst ˈfɪnɪʃt/",consejo:"'I've' es rapidísimo — apenas una sílaba. 'Finished' — la -ed suena /t/ aquí."},
+       {frase:"She hasn't arrived yet.",fonetica:"/ʃiː ˈhæznt əˈraɪvd jɛt/",consejo:"'Hasn't' — la 't' al final es suave pero audible. 'Yet' va siempre al final."}],
+     comprension:{
+       texto:`<strong>La lista de experiencias de Laura</strong><br><br>Laura is 28 and has a "life list" — things she wants to do. So far, she <strong>has visited</strong> 15 countries. She <strong>has climbed</strong> a volcano in Ecuador and <strong>has swum</strong> in the Dead Sea. She <strong>has tried</strong> insects as food in Thailand — "Not bad!" She <strong>has never flown</strong> in a helicopter, but she <strong>has already booked</strong> one for next month. She <strong>has learned</strong> three languages: Spanish, English and Mandarin. She <strong>hasn't written</strong> a book yet, but she <strong>has started</strong> a blog. Her friends ask: "Have you <strong>ever been</strong> scared?" She laughs: "I've <strong>always been</strong> scared — that's why I do it!"`,
+       preguntas:[
+         {pregunta:'¿Cuántos países ha visitado Laura?',opciones:['5','10','15','20'],correcta:2},
+         {pregunta:'¿Ha volado en helicóptero Laura?',opciones:['Sí, muchas veces','No, todavía no','Sí, el mes pasado','No sabe'],correcta:1},
+         {pregunta:'¿Cuántos idiomas ha aprendido?',opciones:['Dos','Tres','Cuatro','Uno'],correcta:1}]},
+     traduccion:[
+       {es:'¿Has comido alguna vez comida japonesa?',respuesta:'Have you ever eaten Japanese food?'},
+       {es:'Nunca he visto esa película.',respuesta:"I've never seen that film."},
+       {es:'Acaba de llegar al aeropuerto.',respuesta:'She has just arrived at the airport.'},
+       {es:'Aún no hemos terminado el proyecto.',respuesta:"We haven't finished the project yet."}]}
+  ],
+
+  vocabulario:[
+    // --- 1 ---
+    {id:'saludos',titulo:'Saludos y presentaciones',subtitulo:'Hello, nice to meet you...',nivel:'A1',
+     regla:{titulo:'Cómo saludar y presentarte en inglés',intro:'Estas son las primeras expresiones que necesitas en inglés. ¡Úsalas siempre que conozcas a alguien! Recuerda: un "hello" con una sonrisa vale más que mil "buenos días" tímidos. 😊',
+       formula:{estructura:'"Hello / Hi / Good morning" + "My name is ___"',negativa:'Informal: "Hey! I\'m ___"',pregunta:'"What\'s your name?" / "How are you?"'},
+       ejemplos:[{en:'Nice to meet you!',es:'¡Encantado/a de conocerte!'},{en:"I'm from Spain.",es:'Soy de España.'},{en:'How are you doing?',es:'¿Qué tal estás?'}],
+       extra:{titulo:'Formal vs. informal',casos:[
+         {etiqueta:'👔 Formal',texto:'<strong>Good morning / Good afternoon.</strong> — Situaciones profesionales.'},
+         {etiqueta:'😊 Informal',texto:"<strong>Hi! Hey!</strong> How's it going? — Con amigos."},
+         {etiqueta:'👋 Despedirse',texto:'<strong>Goodbye / Bye / See you later / Take care!</strong>'}]}},
+     rellenar:[
+       {frase:'"Nice to ___ you!" "Nice to meet you too!"',respuesta:'meet',pista:'nice to meet you'},
+       {frase:'"___ are you?" "I\'m fine, thanks!"',respuesta:'How',pista:'¿Cómo estás?'},
+       {frase:'"___ name is Maria." (formal)',respuesta:'My',pista:'Mi nombre es...'},
+       {frase:'"See you ___!" significa hasta luego.',respuesta:'later',pista:'see you later'}],
+     ordenar:[
+       {palabras:['meet','nice','you','to'],respuesta:'nice to meet you'},
+       {palabras:['name','my','Carlos','is'],respuesta:'my name is Carlos'},
+       {palabras:['are','how','you','doing?'],respuesta:'how are you doing?'}],
+     pronunciacion:[
+       {frase:"Nice to meet you!",fonetica:"/naɪs tə miːt juː/",consejo:"'To' es corto y débil — no lo acentúes."},
+       {frase:"How are you doing?",fonetica:"/haʊ ɑːr juː ˈduːɪŋ/",consejo:"Acentúa 'doing' — es la palabra clave."},
+       {frase:"My name is Carlos.",fonetica:"/maɪ neɪm ɪz ˈkɑːrloʊs/",consejo:"Acentúa 'name' — es la información más importante."}],
+     comprension:{
+       texto:`<strong>El primer día de clase</strong><br><br>Es el primer día de María en su clase de inglés. Entra y ve a un joven. "Hi! I'm James. What's your name?" pregunta él. "My name is Maria. Nice to meet you!" "Nice to meet you too! Where are you from?" "I'm from Valencia, in Spain." "I'm from London, but I live in Madrid now. How are you?" "I'm a bit nervous, but excited!" Los dos se ríen. Llega la profesora: "Good morning, everyone!"`,
+       preguntas:[
+         {pregunta:'¿De dónde es María?',opciones:['Madrid','Londres','Valencia','Barcelona'],correcta:2},
+         {pregunta:'¿Cómo se siente María?',opciones:['Muy segura','Nerviosa pero emocionada','Aburrida','Enfadada'],correcta:1},
+         {pregunta:'¿De dónde es James originalmente?',opciones:['Madrid','Valencia','España','Londres'],correcta:3}]},
+     traduccion:[
+       {es:'Hola, me llamo Carlos. ¿Cómo te llamas?',respuesta:'Hello, my name is Carlos. What is your name?'},
+       {es:'¡Encantado de conocerte!',respuesta:'Nice to meet you!'},
+       {es:'Soy de España, ¿y tú?',respuesta:'I am from Spain, and you?'},
+       {es:'¡Hasta luego! ¡Que tengas un buen día!',respuesta:'See you later! Have a great day!'}]},
+
+    // --- 2 ---
+    {id:'comida',titulo:'La comida y los restaurantes',subtitulo:'Ordering food, expressing preferences',nivel:'A1',
+     regla:{titulo:'Vocabulario de comida y restaurantes',intro:'¡El inglés se aprende mejor con el estómago! Esta lección te enseña a pedir comida y hablar de tus gustos. ¡Después de esto podrás sobrevivir en cualquier restaurante anglófono! 🍕',
+       formula:{estructura:'"I\'d like..." / "Can I have...?" / "I\'ll have the..."',negativa:'"I don\'t like / I can\'t eat..."',pregunta:'"What do you recommend?" / "Is this spicy?"'},
+       ejemplos:[{en:"I'd like a glass of water, please.",es:'Quisiera un vaso de agua, por favor.'},{en:"I'll have the chicken salad.",es:'Voy a tomar la ensalada de pollo.'},{en:"What's in this dish?",es:'¿Qué lleva este plato?'}],
+       extra:{titulo:'Frases útiles en el restaurante',casos:[
+         {etiqueta:'📋 Pedir la carta',texto:'"Could we see the menu, please?" / "What do you recommend?"'},
+         {etiqueta:'🍽️ Al pedir',texto:'"I\'d like..." es más formal. "I\'ll have..." es más directo y natural.'},
+         {etiqueta:'💳 Al pagar',texto:'"Could we have the bill, please?" / "Can we pay separately?"'}]}},
+     rellenar:[
+       {frase:'"Could we see the ___?" — para pedir la carta.',respuesta:'menu',pista:'la carta en inglés'},
+       {frase:'"I\'d ___ the steak, please." — para pedir.',respuesta:'like',pista:"I'd like = quisiera"},
+       {frase:'"Could we have the ___, please?" — para pagar.',respuesta:'bill',pista:'la cuenta'},
+       {frase:'"I\'m a ___" — si no comes carne.',respuesta:'vegetarian',pista:'vegetariano'}],
+     ordenar:[
+       {palabras:['like','the','I\'d','salad','please','chicken'],respuesta:"I'd like the chicken salad please"},
+       {palabras:['bill','the','we','could','have?'],respuesta:'could we have the bill?'},
+       {palabras:['recommend','do','you','what'],respuesta:'what do you recommend?'}],
+     pronunciacion:[
+       {frase:"I'd like a table for two, please.",fonetica:"/aɪd laɪk ə ˈteɪbəl fər tuː pliːz/",consejo:"'I'd like' es suave y educado — acentúa 'like'. 'Please' siempre al final, con tono descendiente."},
+       {frase:"Could we have the bill?",fonetica:"/kʊd wiː hæv ðə bɪl/",consejo:"'Could' — la 'l' final es muda. Suena /kʊd/."},
+       {frase:"What do you recommend?",fonetica:"/wɒt duː juː ˌrɛkəˈmɛnd/",consejo:"Acentúa la segunda sílaba de 're-COM-mend'."}],
+     comprension:{
+       texto:`<strong>Dinner for two</strong><br><br>Tom and Sara are at an Italian restaurant in London. The waiter comes to their table. "Good evening! Are you ready to order?" "Yes, please," says Sara. "I'd like the pasta carbonara." "And for you, sir?" "I'll have the pizza Margherita, please. Is it very spicy?" "No, not at all," says the waiter. "And to drink?" "A bottle of sparkling water, please." Later: "Excuse me! Could we have the bill, please?" "Of course! Did you enjoy your meal?" "It was delicious!" says Tom. They pay and leave a good tip.`,
+       preguntas:[
+         {pregunta:'¿Qué pide Sara?',opciones:['Pizza','Pasta carbonara','Ensalada','Risotto'],correcta:1},
+         {pregunta:'¿Qué pregunta Tom sobre la pizza?',opciones:['Si tiene gluten','Si es picante','Si es grande','El precio'],correcta:1},
+         {pregunta:'¿Qué piden para beber?',opciones:['Vino tinto','Zumo','Agua con gas','Cerveza'],correcta:2}]},
+     traduccion:[
+       {es:'Quisiera la ensalada de pollo, por favor.',respuesta:"I'd like the chicken salad, please."},
+       {es:'¿Puedo ver la carta?',respuesta:'Can I see the menu?'},
+       {es:'¿Qué recomienda usted?',respuesta:'What do you recommend?'},
+       {es:'¿Nos puede traer la cuenta, por favor?',respuesta:'Could we have the bill, please?'}]},
+
+    // --- 3 ---
+    {id:'trabajo',titulo:'El trabajo y las profesiones',subtitulo:'Jobs, workplace, and talking about work',nivel:'A2',
+     regla:{titulo:'Vocabulario laboral esencial',intro:'Tanto si buscas trabajo en el extranjero como si solo quieres sobrevivir en una reunión con colegas ingleses, este vocabulario es imprescindible. ¡El inglés del trabajo te abrirá más puertas que el ascensor de la oficina! 🚪',
+       formula:{estructura:'"What do you do for a living?" / "I work as a..."',negativa:'"I\'m unemployed / between jobs / freelance"',pregunta:'"What does your job involve?" / "Do you work from home?"'},
+       ejemplos:[{en:"I'm a nurse. I work in a hospital.",es:'Soy enfermera. Trabajo en un hospital.'},{en:"She works as a freelance designer.",es:'Trabaja como diseñadora freelance.'},{en:'My job involves a lot of meetings.',es:'Mi trabajo implica muchas reuniones.'}],
+       extra:{titulo:'Palabras clave del trabajo',casos:[
+         {etiqueta:'📍 Lugares de trabajo',texto:'<strong>office, hospital, school, factory, shop, studio, site (obra), home office</strong>'},
+         {etiqueta:'📋 Tipos de contrato',texto:'<strong>full-time</strong> (jornada completa) / <strong>part-time</strong> (media jornada) / <strong>freelance / self-employed</strong>'},
+         {etiqueta:'📈 Acciones laborales',texto:'<strong>to apply for a job, to get promoted, to resign, to be made redundant (despedir)</strong>'}]}},
+     rellenar:[
+       {frase:'"What do you ___ for a living?" — pregunta sobre trabajo.',respuesta:'do',pista:"What do you do..."},
+       {frase:'"She ___ as a doctor in a public hospital."',respuesta:'works',pista:'works as = trabaja como'},
+       {frase:'"He was ___ redundant and is now job hunting."',respuesta:'made',pista:'to be made redundant'},
+       {frase:'"I applied ___ three jobs this week."',respuesta:'for',pista:'apply for a job'}],
+     ordenar:[
+       {palabras:['an','she\'s','architect','office','works','and','in','an'],respuesta:"she's an architect and works in an office"},
+       {palabras:['time','works','he','part-'],respuesta:'he works part-time'},
+       {palabras:['living','do','you','do','what','for','a'],respuesta:'what do you do for a living?'}],
+     pronunciacion:[
+       {frase:"I work as a software engineer.",fonetica:"/aɪ wɜːrk æz ə ˈsɒftweər ˌɛndʒɪˈnɪər/",consejo:"'Engineer' — acentúa la última sílaba: en-gi-NEER."},
+       {frase:"She's been promoted!",fonetica:"/ʃiːz bɪn prəˈməʊtɪd/",consejo:"'Promoted' — acentúa la segunda sílaba: pro-MO-ted."},
+       {frase:"I'm looking for a new job.",fonetica:"/aɪm ˈlʊkɪŋ fər ə njuː dʒɒb/",consejo:"'Looking for' — la preposición 'for' es débil y corta."}],
+     comprension:{
+       texto:`<strong>Una entrevista de trabajo</strong><br><br>Ana is at a job interview at a marketing company. "Tell me about yourself," says the interviewer. "I <strong>work as</strong> a graphic designer. I've been <strong>working</strong> in this field for five years. I <strong>worked</strong> for a small agency before, but I was <strong>made redundant</strong> when they lost a big client." "Why do you want this job?" "I want to <strong>work</strong> in a bigger team and <strong>develop</strong> my skills. I'm also very interested in the international projects you have." "Do you prefer <strong>working</strong> from home or in the office?" "I like a mix — it's more <strong>flexible</strong>." The interviewer smiles: "We'll be in touch."`,
+       preguntas:[
+         {pregunta:'¿Cuántos años de experiencia tiene Ana?',opciones:['Tres','Cuatro','Cinco','Diez'],correcta:2},
+         {pregunta:'¿Por qué dejó su trabajo anterior?',opciones:['Se aburrió','Le hicieron un ERE','Quería ganar más','Se mudó'],correcta:1},
+         {pregunta:'¿Qué prefiere Ana para trabajar?',opciones:['Solo en la oficina','Solo en casa','Una mezcla de ambas','No le importa'],correcta:2}]},
+     traduccion:[
+       {es:'¿A qué te dedicas?',respuesta:'What do you do for a living?'},
+       {es:'Trabajo como profesora en una escuela pública.',respuesta:'I work as a teacher in a state school.'},
+       {es:'Me han despedido y estoy buscando trabajo.',respuesta:"I've been made redundant and I'm looking for a job."},
+       {es:'¿Trabajas a tiempo completo o parcial?',respuesta:'Do you work full-time or part-time?'}]},
+
+    // --- 4 ---
+    {id:'viajes',titulo:'Los viajes y el transporte',subtitulo:'Airports, hotels, getting around',nivel:'A2',
+     regla:{titulo:'Vocabulario de viajes esencial',intro:'¿Quieres viajar a países de habla inglesa sin perderte, sin perder las maletas y sin acabar en el hotel equivocado? ¡Esta lección es para ti! ✈️🧳',
+       formula:{estructura:'"How do I get to...?" / "Where is the...?" / "I\'d like to book..."',negativa:'"I missed my flight / I lost my luggage"',pregunta:'"Is there a direct train to...?" / "How long does it take?"'},
+       ejemplos:[{en:"I'd like to book a single room.",es:'Quisiera reservar una habitación individual.'},{en:'How do I get to the city centre?',es:'¿Cómo llego al centro de la ciudad?'},{en:"My flight's been delayed.",es:'Mi vuelo se ha retrasado.'}],
+       extra:{titulo:'Vocabulario esencial de viaje',casos:[
+         {etiqueta:'🛫 Aeropuerto',texto:'<strong>check-in, boarding pass, departure gate, baggage claim, customs, arrivals/departures</strong>'},
+         {etiqueta:'🏨 Hotel',texto:'<strong>single/double room, twin room, en-suite, check in/out, reservation, full board</strong>'},
+         {etiqueta:'🚌 Transporte',texto:'<strong>underground/tube/metro, tram, coach, ferry, return ticket, platform</strong>'}]}},
+     rellenar:[
+       {frase:'"Can I see your ___ pass?" — en el aeropuerto.',respuesta:'boarding',pista:'boarding pass = tarjeta de embarque'},
+       {frase:'"I\'d like a ___ room, please." — doble.',respuesta:'double',pista:'habitación doble'},
+       {frase:'"The train leaves from ___ 3." — en la estación.',respuesta:'platform',pista:'andén'},
+       {frase:'"My flight has been ___." — retraso.',respuesta:'delayed',pista:'retrasado'}],
+     ordenar:[
+       {palabras:['get','do','how','to','I','the','airport?'],respuesta:'how do I get to the airport?'},
+       {palabras:['like','book','I\'d','a','to','double','room'],respuesta:"I'd like to book a double room"},
+       {palabras:['long','how','take','the','does','train'],respuesta:'how long does the train take'}],
+     pronunciacion:[
+       {frase:"How do I get to the station?",fonetica:"/haʊ duː aɪ ɡɛt tə ðə ˈsteɪʃən/",consejo:"En inglés rápido: 'how do I' suena como 'howdye'. Practica la fluidez."},
+       {frase:"My flight has been delayed.",fonetica:"/maɪ flaɪt hæz bɪn dɪˈleɪd/",consejo:"'Delayed' — acentúa la segunda sílaba: de-LAYED."},
+       {frase:"I'd like a window seat, please.",fonetica:"/aɪd laɪk ə ˈwɪndəʊ siːt pliːz/",consejo:"'I'd like' — educado y suave. ¡Mucho mejor que 'I want'!"}],
+     comprension:{
+       texto:`<strong>Un viaje caótico</strong><br><br>Carmen is at the airport. Her <strong>flight</strong> to Dublin is at 10am. She checks in online and goes to the <strong>departure gate</strong>. But there's a problem: her flight has been <strong>delayed</strong> by two hours. "Why?" she asks the staff. "Bad weather in Dublin," they explain. She waits in the <strong>departures lounge</strong> and buys a coffee. Finally, she boards the plane. In Dublin, she takes the <strong>bus</strong> to the city centre — it's cheaper than a taxi! She checks into her <strong>hotel</strong> and discovers she's on the 15th floor with an amazing view. "Worth the delay," she thinks.`,
+       preguntas:[
+         {pregunta:'¿Por qué se retrasa el vuelo de Carmen?',opciones:['Huelga','Mal tiempo en Dublín','Problemas técnicos','El aeropuerto está lleno'],correcta:1},
+         {pregunta:'¿Cómo va Carmen del aeropuerto al centro?',opciones:['En taxi','En metro','En autobús','Andando'],correcta:2},
+         {pregunta:'¿En qué planta está su habitación del hotel?',opciones:['En la 5ª','En la 10ª','En la 15ª','En la baja'],correcta:2}]},
+     traduccion:[
+       {es:'¿Cómo puedo llegar a la estación de tren?',respuesta:'How do I get to the train station?'},
+       {es:'Quisiera reservar dos habitaciones dobles.',respuesta:"I'd like to book two double rooms."},
+       {es:'Mi vuelo se ha retrasado dos horas.',respuesta:'My flight has been delayed by two hours.'},
+       {es:'¿Cuánto tarda el autobús al centro?',respuesta:'How long does the bus to the city centre take?'}]},
+
+    // --- 5 ---
+    {id:'salud',titulo:'La salud y el cuerpo',subtitulo:'At the doctor\'s, describing symptoms',nivel:'A2',
+     regla:{titulo:'Vocabulario de salud esencial',intro:'Saber hablar de salud en inglés es una habilidad de supervivencia real. Porque estar enfermo ya es bastante malo sin encima no poder explicar qué te pasa. 🤒',
+       formula:{estructura:'"I have a headache / I feel sick / My ___ hurts"',negativa:'"I\'m not feeling well / I haven\'t been sleeping"',pregunta:'"What seems to be the problem?" / "Have you taken anything?"'},
+       ejemplos:[{en:"I've got a terrible headache.",es:'Tengo un terrible dolor de cabeza.'},{en:"I don't feel well — my stomach hurts.",es:'No me encuentro bien — me duele el estómago.'},{en:'How long have you had these symptoms?',es:'¿Desde cuándo tienes estos síntomas?'}],
+       extra:{titulo:'Vocabulario médico útil',casos:[
+         {etiqueta:'🤕 Síntomas comunes',texto:'<strong>headache, sore throat, runny nose, fever, cough, stomachache, rash, dizziness</strong>'},
+         {etiqueta:'💊 Medicamentos',texto:'<strong>painkiller, antibiotic, prescription, pharmacy/chemist\'s, pill, drops</strong>'},
+         {etiqueta:'🏥 En el médico',texto:'"Make an appointment" (pedir cita) / "blood test" / "X-ray" / "specialist"'}]}},
+     rellenar:[
+       {frase:'"I\'ve got a ___ throat" — te duele la garganta.',respuesta:'sore',pista:'sore throat = dolor de garganta'},
+       {frase:'"Can I make an ___ to see the doctor?"',respuesta:'appointment',pista:'cita médica'},
+       {frase:'"Take two ___ three times a day."',respuesta:'pills',pista:'pastillas'},
+       {frase:'"My back ___ a lot since yesterday."',respuesta:'hurts',pista:'doler = to hurt'}],
+     ordenar:[
+       {palabras:['well','feeling','I\'m','not'],respuesta:"I'm not feeling well"},
+       {palabras:['appointment','make','I','can','an?'],respuesta:'can I make an appointment?'},
+       {palabras:['long','have','how','these','you','had','symptoms?'],respuesta:'how long have you had these symptoms?'}],
+     pronunciacion:[
+       {frase:"I've got a terrible headache.",fonetica:"/aɪv ɡɒt ə ˈtɛrɪbəl ˈhɛdeɪk/",consejo:"'Headache' = HEAD-ache — la 'ch' suena /k/, no /tʃ/."},
+       {frase:"Where does it hurt?",fonetica:"/wɛr dʌz ɪt hɜːrt/",consejo:"'Hurt' — la vocal central /ɜː/ es larga, como en 'bird' o 'word'."},
+       {frase:"I'm allergic to penicillin.",fonetica:"/aɪm əˈlɜːrdʒɪk tə ˌpɛnɪˈsɪlɪn/",consejo:"'Allergic' — acentúa la segunda sílaba: a-LER-gic."}],
+     comprension:{
+       texto:`<strong>En la consulta del médico</strong><br><br>Pedro goes to the doctor. "Good morning. What seems to be the problem?" "I <strong>don't feel well</strong>. I have a <strong>sore throat</strong>, a <strong>headache</strong>, and I <strong>feel dizzy</strong>." "How long have you had these symptoms?" "Since yesterday morning." The doctor examines him. "Open your mouth... yes, your throat is red. Do you have a <strong>fever</strong>?" "Yes, 38.5." "I see. <strong>Have you taken</strong> anything?" "Just some <strong>paracetamol</strong>." "OK. You have a throat infection. I'll give you a <strong>prescription</strong> for antibiotics. Take one <strong>pill</strong> three times a day with food, and drink plenty of water. Come back if you're not better in five days."`,
+       preguntas:[
+         {pregunta:'¿Cuándo empezaron los síntomas de Pedro?',opciones:['Esta mañana','La semana pasada','Ayer por la mañana','Hace dos días'],correcta:2},
+         {pregunta:'¿Qué le ha tomado Pedro antes de ir al médico?',opciones:['Antibióticos','Paracetamol','Nada','Ibuprofeno'],correcta:1},
+         {pregunta:'¿Cuántas pastillas debe tomar Pedro al día?',opciones:['Una','Dos','Tres','Cuatro'],correcta:2}]},
+     traduccion:[
+       {es:'Me duele mucho la cabeza.',respuesta:"I've got a terrible headache."},
+       {es:'¿Desde cuándo te encuentras mal?',respuesta:'How long have you been feeling unwell?'},
+       {es:'Quisiera pedir cita con el médico.',respuesta:"I'd like to make an appointment with the doctor."},
+       {es:'Soy alérgico a la penicilina.',respuesta:"I'm allergic to penicillin."}]},
+
+    // --- 6 ---
+    {id:'tecnologia',titulo:'La tecnología y las redes sociales',subtitulo:'Devices, internet, and digital life',nivel:'A2',
+     regla:{titulo:'Vocabulario de tecnología e internet',intro:'Seamos realistas: el 90% del internet está en inglés. ¡Así que toca aprender este vocabulario o seguir perdido entre los settings! ⚙️📱',
+       formula:{estructura:'"Can you help me set up / download / update...?"',negativa:'"It\'s not working / I can\'t connect / It keeps crashing"',pregunta:'"What\'s the Wi-Fi password?" / "Have you tried turning it off and on again?"'},
+       ejemplos:[{en:"My laptop keeps freezing.",es:'Mi portátil se queda bloqueado constantemente.'},{en:'Have you updated the app?',es:'¿Has actualizado la aplicación?'},{en:"I can't connect to the Wi-Fi.",es:'No puedo conectarme al Wi-Fi.'}],
+       extra:{titulo:'Vocabulario digital imprescindible',casos:[
+         {etiqueta:'💻 Dispositivos',texto:'<strong>laptop, tablet, smartphone, smartwatch, charger, headphones, speaker</strong>'},
+         {etiqueta:'🌐 Internet',texto:'<strong>to download, to upload, to stream, to update, to crash, to log in/out, Wi-Fi, bandwidth</strong>'},
+         {etiqueta:'📱 Redes sociales',texto:'<strong>to post, to share, to like, to follow, to unfollow, to tag, to go viral, feed, story</strong>'}]}},
+     rellenar:[
+       {frase:'"Have you tried turning it off and ___ again?"',respuesta:'on',pista:'el truco universal de la tecnología'},
+       {frase:'"I need to ___ the app — it\'s out of date."',respuesta:'update',pista:'actualizar'},
+       {frase:'"What\'s the ___ password?" — para conectarse a internet.',respuesta:'Wi-Fi',pista:'internet inalámbrico'},
+       {frase:'"My phone battery is ___. I need a charger."',respuesta:'dead',pista:'batería agotada'}],
+     ordenar:[
+       {palabras:['connect','I','the','to','can\'t','Wi-Fi'],respuesta:"I can't connect to the Wi-Fi"},
+       {palabras:['the','have','updated','you','app?'],respuesta:'have you updated the app?'},
+       {palabras:['it','turning','tried','and','off','you','on','have','again?'],respuesta:'have you tried turning it off and on again?'}],
+     pronunciacion:[
+       {frase:"My phone battery is dead.",fonetica:"/maɪ fəʊn ˈbætəri ɪz dɛd/",consejo:"'Battery' tiene 3 sílabas en inglés: BAT-ter-y. No lo reduzcas a 2."},
+       {frase:"Have you updated the app?",fonetica:"/hæv juː ˈʌpdeɪtɪd ðɪ æp/",consejo:"'Updated' — acentúa la primera sílaba: UP-dated."},
+       {frase:"It keeps crashing.",fonetica:"/ɪt kiːps ˈkræʃɪŋ/",consejo:"'Crashing' — la 'a' es breve y abierta, como en 'cat'. No suena como 'creishing'."}],
+     comprension:{
+       texto:`<strong>Tech support nightmare</strong><br><br>Laura calls tech support. "Hello, my <strong>laptop</strong> keeps <strong>freezing</strong> and I can't <strong>connect to the Wi-Fi</strong>." "OK, have you tried turning it off and on again?" "Yes, three times!" "Is the Wi-Fi <strong>password</strong> correct?" "I think so." "Have you <strong>updated</strong> the software recently?" "No, it keeps asking me and I keep clicking 'later'." "Ah. That's probably the problem. You need to <strong>install</strong> the updates." "Will I lose my files?" "No. But <strong>back them up</strong> first, just in case." "How?" "OK, so first <strong>connect</strong> a USB drive..." — 40 minutes later — "It's working! Thank you!" "You're welcome. Please don't click 'later' next time." 😅`,
+       preguntas:[
+         {pregunta:'¿Cuál es probablemente el problema del portátil de Laura?',opciones:['Virus','No ha actualizado el software','La batería está rota','Le falta memoria'],correcta:1},
+         {pregunta:'¿Qué le recomienda el técnico antes de instalar las actualizaciones?',opciones:['Apagarlo','Hacer una copia de seguridad','Formatear','Comprar uno nuevo'],correcta:1},
+         {pregunta:'¿Cuánto tiempo dura aproximadamente la llamada?',opciones:['10 minutos','20 minutos','40 minutos','1 hora'],correcta:2}]},
+     traduccion:[
+       {es:'Mi teléfono se ha quedado sin batería.',respuesta:'My phone battery is dead.'},
+       {es:'¿Has actualizado la aplicación?',respuesta:'Have you updated the app?'},
+       {es:'No puedo conectarme al Wi-Fi.',respuesta:"I can't connect to the Wi-Fi."},
+       {es:'Intenta apagarlo y volver a encenderlo.',respuesta:'Try turning it off and on again.'}]}
+  ],
+
+  pronunciacion:[
+    {id:'sonidos',titulo:'Sonidos del inglés para hispanohablantes',subtitulo:'TH, W, V y otros sonidos difíciles',nivel:'A1',
+     regla:{titulo:'Sonidos que no existen en español',intro:'Algunos sonidos del inglés son muy distintos al español y van a hacer que tu boca proteste. ¡Es normal! Con práctica, tus labios y tu lengua aprenderán. 👅',
+       formula:{estructura:'TH = /θ/ o /ð/ — lengua entre los dientes',negativa:'W = /w/ — labios redondeados, como una "u" rápida',pregunta:'V = /v/ — dientes superiores en el labio inferior'},
+       ejemplos:[{en:'think /θɪŋk/',es:'(NO "sink" ni "tink")'},{en:'water /ˈwɔːtər/',es:'(NO "güater")'},{en:'very /ˈvɛri/',es:'(NO "bery")'}],
+       extra:{titulo:'Trucos rápidos',casos:[
+         {etiqueta:'👅 Sonido TH',texto:'Pon la punta de la lengua <strong>entre los dientes</strong> y sopla. Practica: "the, this, three, think".'},
+         {etiqueta:'👄 Sonido W',texto:'Redondea los labios <strong>en un pequeño círculo</strong>, como si fueras a silbar. Practica: "we, win, water, word".'},
+         {etiqueta:'🦷 Sonido V',texto:'Pon los <strong>dientes superiores suavemente sobre el labio inferior</strong> y vibra. Practica: "very, visit, live, love".'}]}},
+     rellenar:[
+       {frase:'Lo contrario de "sink" con TH es "___ ink".',respuesta:'think',pista:'th + ink'},
+       {frase:'La palabra para "agua" en inglés es "___ ater".',respuesta:'water',pista:'w + ater'},
+       {frase:'"I ___ ery much like this" — rellena con V.',respuesta:'very',pista:'v + ery'},
+       {frase:'"___ his" significa "esto" — empieza con TH.',respuesta:'this',pista:'th + is'}],
+     ordenar:[
+       {palabras:['think','I','very','this','good','is'],respuesta:'I think this is very good'},
+       {palabras:['water','we','please','want'],respuesta:'we want water please'},
+       {palabras:['the','village','very','is','far'],respuesta:'the village is very far'}],
+     pronunciacion:[
+       {frase:"I think this is very good.",fonetica:"/aɪ θɪŋk ðɪs ɪz ˈvɛri ɡʊd/",consejo:"TH en 'think' y 'this'. V en 'very'."},
+       {frase:"We want water, please.",fonetica:"/wiː wɒnt ˈwɔːtər pliːz/",consejo:"W en 'we', 'want' y 'water' — ¡redondea esos labios!"},
+       {frase:"The village is very far.",fonetica:"/ðə ˈvɪlɪdʒ ɪz ˈvɛri fɑːr/",consejo:"TH en 'the', V en 'village' y 'very'."}],
+     comprension:{
+       texto:`<strong>Aprendiendo a hablar</strong><br><br>María está aprendiendo inglés y encuentra algunos sonidos muy difíciles. El sonido <strong>TH</strong> en "<strong>think</strong>" y "<strong>the</strong>" no existe en español. También practica el sonido <strong>W</strong> en "<strong>water</strong>" y "<strong>want</strong>". Su profesora le dice: "Put your tongue between your teeth for TH, and round your lips for W." María se graba con el móvil y se escucha. Es difícil, ¡pero está mejorando!`,
+       preguntas:[
+         {pregunta:'¿Qué sonido NO existe en español?',opciones:['W','V','TH','Todos ellos'],correcta:2},
+         {pregunta:'¿Cómo practica María?',opciones:['Con tarjetas','Se graba a sí misma','Ve la televisión','Lee libros'],correcta:1},
+         {pregunta:'¿Qué dice la profesora sobre el TH?',opciones:['Redondea los labios','Pon la lengua entre los dientes','Usa los dientes sobre el labio','Sopla fuerte'],correcta:1}]},
+     traduccion:[
+       {es:'Creo que este sonido es muy difícil.',respuesta:'I think this sound is very difficult.'},
+       {es:'El agua está muy fría.',respuesta:'The water is very cold.'},
+       {es:'Quiero visitar ese pueblo.',respuesta:'I want to visit that village.'},
+       {es:'Ella practica cada día y mejora mucho.',respuesta:'She practises every day and improves a lot.'}]},
+
+    {id:'acento',titulo:'El acento y el ritmo del inglés',subtitulo:'Stress, rhythm and weak forms',nivel:'A2',
+     regla:{titulo:'El ritmo del inglés: palabras fuertes y débiles',intro:'El inglés es un idioma con <strong>ritmo</strong>. No pronuncias todas las palabras igual de fuerte — las palabras de contenido (sustantivos, verbos, adjetivos) van fuertes; las palabras funcionales (artículos, preposiciones) van débiles y rápidas. ¡Es como una batería! 🥁',
+       formula:{estructura:'Palabras FUERTES: sustantivos, verbos principales, adjetivos, adverbios',negativa:'Palabras DÉBILES: a, the, of, to, and, for, at, in...',pregunta:'¡Escucha el ritmo — BOOM-boom-BOOM-boom!'},
+       ejemplos:[{en:'"I want A cup OF coffee"',es:'Fuerte: want, cup, coffee. Débil: a, of.'},{en:'"She\'s AT the SHOP"',es:'"At" y "the" son débiles.'},{en:'"CAN you HELP me?"',es:'"Can" es débil; "help" lleva el acento.'}],
+       extra:{titulo:'Las "formas débiles" más comunes',casos:[
+         {etiqueta:'📖 Artículos',texto:'"the" = /ðə/ (antes de consonante) o /ði/ (antes de vocal). "a" = /ə/.'},
+         {etiqueta:'🔗 Preposiciones',texto:'"to" = /tə/, "for" = /fə/, "of" = /əv/, "at" = /ət/.'},
+         {etiqueta:'🔧 Auxiliares',texto:'"can" = /kən/, "have" = /həv/, "are" = /ər/, "was" = /wəz/.'}]}},
+     rellenar:[
+       {frase:'En "I want a cup of tea", las palabras fuertes son "want", "___ " y "tea".',respuesta:'cup',pista:'sustantivo'},
+       {frase:'"The" antes de una vocal suena /ð___/.',respuesta:'i',pista:'/ðiː/ antes de vocal'},
+       {frase:'En inglés hablado, "can" suele pronunciarse /k___n/.',respuesta:'ə',pista:'schwa: el sonido neutro del inglés'},
+       {frase:'Las palabras de ___ llevan el acento principal.',respuesta:'contenido',pista:'sustantivos, verbos, adjetivos...'}],
+     ordenar:[
+       {palabras:['coffee','cup','want','a','of','I'],respuesta:'I want a cup of coffee'},
+       {palabras:['she\'s','shop','at','the'],respuesta:"she's at the shop"},
+       {palabras:['you','can','me?','help'],respuesta:'can you help me?'}],
+     pronunciacion:[
+       {frase:"I want a cup of coffee.",fonetica:"/aɪ wɒnt ə kʌp əv ˈkɒfi/",consejo:"Fíjate cómo 'a' y 'of' son rápidos y reducidos. 'Cup' y 'coffee' llevan el ritmo."},
+       {frase:"Can you help me, please?",fonetica:"/kən juː hɛlp miː pliːz/",consejo:"'Can' es /kən/ — muy corto. 'Help' es la palabra que cuenta."},
+       {frase:"She's at the supermarket.",fonetica:"/ʃiːz ət ðə ˈsuːpəˌmɑːrkɪt/",consejo:"'Supermarket' tiene 4 sílabas: SU-per-mar-ket. Acentúa la primera."}],
+     comprension:{
+       texto:`<strong>El secreto del acento inglés</strong><br><br>Por qué el inglés hablado suena tan <em>diferente</em> al inglés escrito? La respuesta está en el <strong>ritmo</strong>. En inglés, algunas palabras son fuertes y otras son casi invisibles. Los angloparlantes reducen muchas palabras pequeñas: "of" suena /əv/, "to" suena /tə/, "and" a veces es solo /ən/. Por eso "fish and chips" suena como "fish 'n' chips". Esta diferencia entre formas <strong>fuertes</strong> y <strong>débiles</strong> es lo que hace que el inglés suene como un idioma con pulso y ritmo. Si pronuncias cada palabra igual de fuerte, sonarás correcto pero muy robótico. ¡Escucha, imita y déjate llevar por el ritmo!`,
+       preguntas:[
+         {pregunta:'¿Por qué el inglés hablado es diferente al escrito?',opciones:['Por la gramática','Por el ritmo y las formas débiles','Por la ortografía','Por los acentos regionales'],correcta:1},
+         {pregunta:'¿Cómo suena "and" en inglés rápido?',opciones:['/ænd/','/ɑːnd/','/ən/','Como en español'],correcta:2},
+         {pregunta:'¿Qué pasa si pronuncias cada palabra igual de fuerte?',opciones:['Suenas muy natural','Te entienden mejor','Suenas robótico','No pasa nada'],correcta:2}]},
+     traduccion:[
+       {es:'Quiero una taza de té, por favor.',respuesta:'I want a cup of tea, please.'},
+       {es:'¿Puedes ayudarme?',respuesta:'Can you help me?'},
+       {es:'Ella está en el supermercado.',respuesta:"She's at the supermarket."},
+       {es:'El ritmo del inglés es muy diferente al del español.',respuesta:'The rhythm of English is very different from Spanish.'}]},
+
+    {id:'intonacion',titulo:'La entonación: preguntas y emociones',subtitulo:'Rising and falling intonation',nivel:'B1',
+     regla:{titulo:'La entonación en inglés',intro:'La <strong>entonación</strong> —el "musical" de tu voz— cambia completamente el significado de lo que dices. ¡La misma frase puede ser una pregunta, una afirmación o hasta una amenaza! 🎵',
+       formula:{estructura:'Entonación ASCENDENTE ↗ = preguntas de sí/no, no has terminado de hablar',negativa:'Entonación DESCENDENTE ↘ = afirmaciones, preguntas WH- (what, where, who...)',pregunta:'Entonación ASCENDENTE-DESCENDENTE = sorpresa, ironía, no te lo crees'},
+       ejemplos:[{en:'Are you OK? ↗',es:'(suena sincero, esperas la respuesta)'},{en:'You\'re from Spain. ↘',es:'(afirmación)'},{en:'Really? ↗↘',es:'(sorpresa o escepticismo)'}],
+       extra:{titulo:'Patrones de entonación',casos:[
+         {etiqueta:'↗ Sube al final',texto:'Preguntas de sí/no: "Is she coming? ↗" / Listas: "I need bread, milk, eggs... ↗ and butter. ↘"'},
+         {etiqueta:'↘ Baja al final',texto:'Preguntas WH-: "Where do you live? ↘" / Órdenes: "Sit down. ↘" / Afirmaciones.'},
+         {etiqueta:'↗↘ Combinada',texto:'"I SEE." (no te lo crees) / "Oh, REALLY?" (ironía) / "Fine." (no está bien para nada)'}]}},
+     rellenar:[
+       {frase:'En "Are you OK?", la entonación es ___ al final.',respuesta:'ascendente',pista:'pregunta de sí/no → sube'},
+       {frase:'En "Where do you live?", la entonación es ___ al final.',respuesta:'descendente',pista:'pregunta WH- → baja'},
+       {frase:'"Fine." con entonación descendente-ascendente puede significar que NO está ___.',respuesta:'bien',pista:'contexto emocional'},
+       {frase:'La entonación ascendente en listas indica que la lista ___ ha terminado.',respuesta:'no',pista:'aún quedan elementos'}],
+     ordenar:[
+       {palabras:['you','are','OK?'],respuesta:'are you OK?'},
+       {palabras:['do','where','you','live?'],respuesta:'where do you live?'},
+       {palabras:['you','really','are','coming?'],respuesta:'are you really coming?'}],
+     pronunciacion:[
+       {frase:"Are you sure?",fonetica:"/ɑːr juː ʃʊər/",consejo:"Sube al final — ↗ — como si esperaras la respuesta. Sin subida parece acusación."},
+       {frase:"Where did you go?",fonetica:"/wɛr dɪd juː ɡəʊ/",consejo:"Baja al final — ↘ — es una pregunta WH-. Si sube, suena sorprendido."},
+       {frase:"Really?",fonetica:"/ˈrɪəli/",consejo:"'Really? ↗' = interés genuino. 'Really. ↘↗' = no me lo creo del todo. ¡La entonación lo es todo!"}],
+     comprension:{
+       texto:`<strong>El poder de la entonación</strong><br><br>Tom arrives late to work. His boss says: "Oh, you're <strong>here</strong>." — with falling intonation. That means trouble. "Good morning!" says Tom nervously. "Is it?" replies the boss, with a rising-falling tone on "is it?" — that means she clearly doesn't think so. "I'm sorry I'm late — the train was delayed." "Of course it was," she says, falling intonation again. Dead. Tom looks at his colleague Sara. "Is she always like this?" he whispers, rising intonation — a genuine question. Sara nods: "Always. ↘" — falling intonation. A statement of fact. "Great. ↘↗" says Tom. That "great" is anything but.`,
+       preguntas:[
+         {pregunta:'Cuando la jefa dice "Oh, you\'re here" con entonación descendente, ¿qué implica?',opciones:['Está contenta de verle','Hay un problema','Es una pregunta','Es un saludo normal'],correcta:1},
+         {pregunta:'¿Cómo usa Tom la entonación cuando pregunta "Is she always like this?"',opciones:['Descendente','Ascendente (pregunta genuina)','Ascendente-descendente (irónica)','Plana'],correcta:1},
+         {pregunta:'Cuando Tom dice "Great" al final, ¿qué significa realmente?',opciones:['Que todo está bien','Que está emocionado','Que NO está nada bien','Que no lo sabe'],correcta:2}]},
+     traduccion:[
+       {es:'¿Estás seguro?',respuesta:'Are you sure?'},
+       {es:'¿Dónde fuiste anoche?',respuesta:'Where did you go last night?'},
+       {es:'¡Vaya! ¿De verdad?',respuesta:'Oh, really?'},
+       {es:'La entonación cambia completamente el significado.',respuesta:'Intonation completely changes the meaning.'}]}
+  ],
+
+  lectura:[
+    {id:'ciudad',titulo:'Un día en la ciudad',subtitulo:'Texto corto con preguntas de comprensión',nivel:'A1',
+     regla:{titulo:'Estrategia de lectura en inglés para A1–A2',intro:'Antes de leer un texto en inglés, usa estas estrategias sencillas. No necesitas entender cada palabra — céntrate en las ideas principales. ¡El contexto es tu mejor amigo! 🔍',
+       formula:{estructura:'1. Lee el título → 2. Busca nombres y números → 3. Lee las preguntas primero',negativa:'No traduzcas cada palabra — deduce el significado del contexto',pregunta:'Pregúntate: ¿Quién? ¿Qué? ¿Dónde? ¿Cuándo?'},
+       ejemplos:[{en:'Scan = leer rápido buscando algo',es:'Ojear el texto antes de leer despacio'},{en:'Context clue = adivinar por el contexto',es:'Fíjate en las palabras cercanas'},{en:'Key words = las palabras más importantes',es:'Las que dan el significado principal'}],
+       extra:{titulo:'Consejos útiles',casos:[
+         {etiqueta:'🔍 Busca cognados',texto:'Palabras parecidas al español: <strong>hotel, restaurant, music, telephone</strong>.'},
+         {etiqueta:'📌 Lee las preguntas primero',texto:'Lee las preguntas <strong>antes</strong> del texto para saber qué buscar.'},
+         {etiqueta:'✂️ Ignora lo que no entiendes',texto:'Si no conoces una palabra, <strong>sáltala y sigue leyendo</strong>.'}]}},
+     rellenar:[
+       {frase:'Antes de leer, debo leer las ___ primero.',respuesta:'preguntas',pista:'¿qué leer antes del texto?'},
+       {frase:'Las palabras parecidas en inglés y español se llaman ___.',respuesta:'cognados',pista:'de la lección'},
+       {frase:'Leer rápido buscando información concreta se llama hacer un ___.',respuesta:'scan',pista:'de la regla'},
+       {frase:'"Hotel" y "restaurant" son ejemplos de ___.',respuesta:'cognados',pista:'similares en ambos idiomas'}],
+     ordenar:[
+       {palabras:['the','museum','near','is','hotel','the'],respuesta:'the museum is near the hotel'},
+       {palabras:['help','can','me','please','you?'],respuesta:'can you help me please?'},
+       {palabras:['is','the','restaurant?','where'],respuesta:'where is the restaurant?'}],
+     pronunciacion:[
+       {frase:"The museum is near the hotel.",fonetica:"/ðə mjuːˈzɪəm ɪz nɪər ðə həʊˈtɛl/",consejo:"Enfatiza 'museum' y 'hotel' — son las palabras clave."},
+       {frase:"Can you help me, please?",fonetica:"/kæn juː hɛlp miː pliːz/",consejo:"'Can' suele ser corto y débil — 'help' lleva el acento."},
+       {frase:"Where is the restaurant?",fonetica:"/wɛr ɪz ðə ˈrɛstrɒnt/",consejo:"'Restaurant' tiene 3 sílabas en inglés: RES-tro-nt."}],
+     comprension:{
+       texto:`<strong>Un día en la ciudad</strong><br><br>Tom es un turista en Madrid. Es su primer día en la ciudad. Por la mañana visita el <strong>Museo del Prado</strong>. Los cuadros son preciosos. A mediodía va a un pequeño <strong>restaurante</strong> cerca de la Plaza Mayor. Pide una ensalada y agua. Por la tarde pasea por la ciudad y saca muchas <strong>fotos</strong>. Encuentra una cafetería y toma un café. Por la noche está cansado pero feliz. Escribe en su diario: "¡Madrid es una ciudad maravillosa. Volveré el año que viene!"`,
+       preguntas:[
+         {pregunta:'¿Adónde va Tom por la mañana?',opciones:['A una cafetería','Al Museo del Prado','A un restaurante','A la Plaza Mayor'],correcta:1},
+         {pregunta:'¿Qué pide Tom para comer?',opciones:['Pizza y agua','Café y tarta','Una ensalada y agua','Paella'],correcta:2},
+         {pregunta:'¿Cómo se siente Tom por la noche?',opciones:['Aburrido y hambriento','Cansado pero feliz','Triste y cansado','Feliz y lleno de energía'],correcta:1}]},
+     traduccion:[
+       {es:'El museo está cerca del hotel.',respuesta:'The museum is near the hotel.'},
+       {es:'Visita la ciudad por primera vez.',respuesta:'He visits the city for the first time.'},
+       {es:'¿Puedes ayudarme, por favor?',respuesta:'Can you help me, please?'},
+       {es:'Madrid es una ciudad maravillosa.',respuesta:'Madrid is a wonderful city.'}]},
+
+    {id:'trabajo-lectura',titulo:'Una entrevista de trabajo',subtitulo:'Vocabulario formal y comprensión de contexto laboral',nivel:'A2',
+     regla:{titulo:'Estrategia de lectura para textos formales',intro:'Los textos formales (correos, entrevistas, artículos de empresa) tienen un vocabulario específico. Aprende a identificar las ideas principales rápidamente. ¡En el trabajo, el tiempo es dinero! 💼',
+       formula:{estructura:'1. Identifica quién habla y en qué situación → 2. Busca las ideas clave → 3. Infiere el significado por el contexto',negativa:'No te bloquees con cada palabra técnica desconocida',pregunta:'¿Qué quiere conseguir el hablante? ¿Qué problema hay?'},
+       ejemplos:[{en:'"I\'m looking for a new challenge"',es:'= busca un nuevo trabajo, está aburrido o quiere crecer'},{en:'"We\'ll be in touch"',es:'= nos ponemos en contacto (puede ser positivo o negativo...)'},{en:'"What are your strengths?"',es:'= ¿Cuáles son tus puntos fuertes?'}],
+       extra:{titulo:'Frases clave de entrevistas',casos:[
+         {etiqueta:'🎯 Tus puntos fuertes',texto:'"My greatest strength is..." / "I am very good at..."'},
+         {etiqueta:'📈 Tu experiencia',texto:'"I have X years of experience in..." / "I worked as a... for..."'},
+         {etiqueta:'🔮 Tus metas',texto:'"My goal is to..." / "In five years I hope to..."'}]}},
+     rellenar:[
+       {frase:'"What are your ___?" — te preguntan lo bueno de ti.',respuesta:'strengths',pista:'puntos fuertes'},
+       {frase:'"I have five years of ___ in marketing."',respuesta:'experience',pista:'años de...'},
+       {frase:'"We\'ll be ___ touch." — al final de la entrevista.',respuesta:'in',pista:'we\'ll be in touch'},
+       {frase:'"My ___ is to become a team leader." — objetivo.',respuesta:'goal',pista:'meta / objetivo'}],
+     ordenar:[
+       {palabras:['your','what','strengths','are?'],respuesta:'what are your strengths?'},
+       {palabras:['experience','I','years','five','have','of'],respuesta:'I have five years of experience'},
+       {palabras:['looking','I\'m','new','a','for','challenge'],respuesta:"I'm looking for a new challenge"}],
+     pronunciacion:[
+       {frase:"What are your strengths?",fonetica:"/wɒt ɑːr jɔːr strɛŋθs/",consejo:"'Strengths' es una de las palabras más difíciles de pronunciar en inglés. Practica despacio: /strɛŋθs/."},
+       {frase:"I have five years of experience.",fonetica:"/aɪ hæv faɪv jɪərz əv ɪkˈspɪərɪəns/",consejo:"'Experience' — acentúa la segunda sílaba: ex-PE-rience."},
+       {frase:"We'll be in touch.",fonetica:"/wiːl biː ɪn tʌtʃ/",consejo:"'Touch' — la 'ou' suena /ʌ/, como en 'cup'. No como 'tooch'."}],
+     comprension:{
+       texto:`<strong>The interview</strong><br><br>Sara is nervous. It's her first job interview in English. The manager starts: "Tell me about yourself." Sara takes a breath. "I have four years of experience in digital marketing. I'm very good at creating content and I love analysing data." "What's your greatest weakness?" Sara is ready for this one: "I sometimes work too hard and forget to take breaks. But I'm working on it!" The manager smiles. "Where do you see yourself in five years?" "I hope to lead my own team and work on international projects." "Excellent. We'll be in touch." Sara walks out. Was that good? She thinks so — but that last 'we'll be in touch' could mean anything...`,
+       preguntas:[
+         {pregunta:'¿Cuántos años de experiencia tiene Sara?',opciones:['Dos','Tres','Cuatro','Cinco'],correcta:2},
+         {pregunta:'¿Cuál dice Sara que es su mayor debilidad?',opciones:['Es muy tímida','Trabaja demasiado','Llega tarde','No le gusta el trabajo en equipo'],correcta:1},
+         {pregunta:'¿Cuál es el objetivo de Sara a 5 años?',opciones:['Montar su empresa','Liderar un equipo y trabajar en proyectos internacionales','Ganar más dinero','Trabajar desde casa'],correcta:1}]},
+     traduccion:[
+       {es:'¿Cuáles son tus puntos fuertes?',respuesta:'What are your strengths?'},
+       {es:'Tengo cuatro años de experiencia en marketing.',respuesta:'I have four years of experience in marketing.'},
+       {es:'Mi objetivo es liderar un equipo en cinco años.',respuesta:'My goal is to lead a team in five years.'},
+       {es:'Nos ponemos en contacto pronto.',respuesta:"We'll be in touch soon."}]},
+
+    {id:'medio-ambiente',titulo:'El medio ambiente',subtitulo:'Lectura sobre sostenibilidad y cambio climático — nivel B1',nivel:'B1',
+     regla:{titulo:'Estrategia de lectura B1: textos argumentativos',intro:'Los textos argumentativos presentan un problema, un punto de vista y (a veces) soluciones. Tu misión: identificar la tesis principal, los argumentos de apoyo y la conclusión. ¡Como un detective de ideas! 🕵️',
+       formula:{estructura:'1. ¿Cuál es el tema principal? → 2. ¿Cuál es la postura del autor? → 3. ¿Qué evidencias usa?',negativa:'No solo busques información — evalúa si el argumento es convincente',pregunta:'¿Está el autor a favor o en contra? ¿Por qué?'},
+       ejemplos:[{en:'"Climate change is the greatest challenge of our time"',es:'= postura clara a favor de la acción'},{en:'"However, critics argue that..."',es:'= el autor reconoce el punto de vista contrario'},{en:'"The evidence suggests that..."',es:'= argumento basado en datos'}],
+       extra:{titulo:'Conectores argumentativos',casos:[
+         {etiqueta:'➕ Para añadir',texto:'<strong>Furthermore, Moreover, In addition, Also</strong>'},
+         {etiqueta:'↔️ Para contrastar',texto:'<strong>However, On the other hand, Nevertheless, Although</strong>'},
+         {etiqueta:'🏁 Para concluir',texto:'<strong>In conclusion, To sum up, Overall, Therefore</strong>'}]}},
+     rellenar:[
+       {frase:'"___, many scientists agree that action is needed." — para añadir.',respuesta:'Furthermore',pista:'conector de adición'},
+       {frase:'"___, critics argue that costs are too high." — para contrastar.',respuesta:'However',pista:'conector de contraste'},
+       {frase:'"___ conclusion, we must act now." — para concluir.',respuesta:'In',pista:'In conclusion'},
+       {frase:'"The ___ suggests temperatures are rising." — basado en datos.',respuesta:'evidence',pista:'evidencia / pruebas'}],
+     ordenar:[
+       {palabras:['change','climate','is','real'],respuesta:'climate change is real'},
+       {palabras:['however','disagree','critics','many'],respuesta:'however many critics disagree'},
+       {palabras:['must','conclusion','in','we','act'],respuesta:'in conclusion we must act'}],
+     pronunciacion:[
+       {frase:"Climate change is a global issue.",fonetica:"/ˈklaɪmɪt tʃeɪndʒ ɪz ə ˈɡləʊbəl ˈɪʃuː/",consejo:"'Issue' suena /ˈɪʃuː/ en inglés británico — NO como 'isyoo'. 'Climate' tiene el acento en la primera sílaba."},
+       {frase:"However, the evidence is clear.",fonetica:"/haʊˈɛvər ðə ˈɛvɪdəns ɪz klɪər/",consejo:"'However' — el acento va en 'EV'. Es un conector importante — dale peso."},
+       {frase:"We need to reduce our carbon footprint.",fonetica:"/wiː niːd tə rɪˈdjuːs aʊər ˈkɑːrbən ˈfʊtprɪnt/",consejo:"'Reduce' — acentúa la segunda sílaba: re-DUCE. 'Carbon' — primera sílaba: CAR-bon."}],
+     comprension:{
+       texto:`<strong>The Climate Crisis: What Can We Do?</strong><br><br>Climate change is one of the most pressing issues of the 21st century. According to scientists, global temperatures have risen by approximately 1.1°C since the Industrial Revolution, and the consequences are already visible: more frequent extreme weather events, rising sea levels, and loss of biodiversity.<br><br>However, not everyone agrees on how to address the problem. Some argue that individual actions — such as reducing meat consumption, using public transport, and reducing plastic use — can make a significant difference. Others believe that only systemic change, driven by governments and corporations, can have a real impact.<br><br>The truth is probably somewhere in between. Individual choices do matter, but without strong policies — such as carbon taxes, investment in renewable energy, and international agreements — progress will be too slow. In conclusion, tackling climate change requires action at every level: personal, local, national and global.`,
+       preguntas:[
+         {pregunta:'¿En cuánto han aumentado las temperaturas globales desde la Revolución Industrial?',opciones:['0.5°C','1.1°C','2°C','3°C'],correcta:1},
+         {pregunta:'¿Qué argumentan algunos sobre las acciones individuales?',opciones:['Son inútiles','Pueden marcar una diferencia significativa','Son la única solución','No son necesarias'],correcta:1},
+         {pregunta:'Según el texto, ¿dónde está la verdad sobre el problema del clima?',opciones:['Solo en los gobiernos','Solo en el individuo','En un punto intermedio entre individuo y sistema','En las empresas'],correcta:2}]},
+     traduccion:[
+       {es:'El cambio climático es uno de los mayores problemas de nuestro tiempo.',respuesta:'Climate change is one of the greatest problems of our time.'},
+       {es:'Debemos reducir nuestra huella de carbono.',respuesta:'We must reduce our carbon footprint.'},
+       {es:'Sin embargo, no todos están de acuerdo.',respuesta:'However, not everyone agrees.'},
+       {es:'En conclusión, necesitamos actuar a todos los niveles.',respuesta:'In conclusion, we need to act at every level.'}]}
+  ],
+
+  escritura:[
+    {id:'email-formal',titulo:'El email formal en inglés',subtitulo:'Estructura, vocabulario y fórmulas de cortesía',nivel:'A2',
+     regla:{titulo:'Cómo escribir un email formal en inglés',intro:'El email formal en inglés tiene una estructura clara y un vocabulario específico. Aprenderlo bien puede abrirte muchas puertas — ¡o al menos evitar que te ignoren en el trabajo! 📧',
+       formula:{estructura:'"Dear Mr/Ms [apellido]," → cuerpo → "Yours sincerely," / "Kind regards,"',negativa:'Nunca uses "Hey!" o emojis en emails formales — todavía no 😅',pregunta:'"I am writing to..." / "I would like to..." / "Please find attached..."'},
+       ejemplos:[{en:'Dear Ms Johnson,',es:'Estimada Sra. Johnson,'},{en:'I am writing to enquire about...',es:'Le escribo para preguntar sobre...'},{en:'I look forward to hearing from you.',es:'Quedo a la espera de su respuesta.'}],
+       extra:{titulo:'Frases útiles para emails',casos:[
+         {etiqueta:'📨 Abre el email',texto:'"I am writing to inform you / enquire about / apply for / complain about..."'},
+         {etiqueta:'📎 Adjuntos',texto:'"Please find attached my CV / the document / the invoice..."'},
+         {etiqueta:'✉️ Cierra el email',texto:'"I look forward to hearing from you." / "Please do not hesitate to contact me." / "Kind regards,"'}]}},
+     rellenar:[
+       {frase:'"Dear ___ Smith," — saludo formal a un hombre.',respuesta:'Mr',pista:'Mr / Mrs / Ms'},
+       {frase:'"I am writing to ___ about the position."',respuesta:'enquire',pista:'preguntar / interesarse por'},
+       {frase:'"Please find ___ my CV."',respuesta:'attached',pista:'adjunto'},
+       {frase:'"I look forward to ___ from you." — al cerrar el email.',respuesta:'hearing',pista:'I look forward to + -ing'}],
+     ordenar:[
+       {palabras:['writing','I','am','to','enquire','about','the','position'],respuesta:'I am writing to enquire about the position'},
+       {palabras:['please','attached','find','my','CV'],respuesta:'please find attached my CV'},
+       {palabras:['forward','look','hearing','to','from','you','I'],respuesta:'I look forward to hearing from you'}],
+     pronunciacion:[
+       {frase:"I am writing to enquire about the position.",fonetica:"/aɪ æm ˈraɪtɪŋ tə ɪnˈkwaɪər əˈbaʊt ðə pəˈzɪʃən/",consejo:"'Enquire' — acentúa la segunda sílaba: en-QUIRE."},
+       {frase:"Please find attached my CV.",fonetica:"/pliːz faɪnd əˈtætʃt maɪ ˌsiːˈviː/",consejo:"'Attached' — acentúa la segunda sílaba: at-TACHED."},
+       {frase:"I look forward to hearing from you.",fonetica:"/aɪ lʊk ˈfɔːrwərd tə ˈhɪərɪŋ frɒm juː/",consejo:"Esta frase es una sola unidad melódica — apréndetela como un bloque."}],
+     comprension:{
+       texto:`<strong>Un email de solicitud de empleo</strong><br><br><em>Dear Ms García,</em><br><br><em>I am writing to apply for the position of Marketing Assistant advertised on your website. I am a recent graduate with a degree in Business Administration from the University of Madrid. During my studies, I completed an internship at a digital marketing agency, where I gained experience in content creation and social media management.</em><br><br><em>I believe my skills and enthusiasm make me an excellent candidate for this role. Please find attached my CV and cover letter.</em><br><br><em>I look forward to hearing from you.</em><br><br><em>Yours sincerely,<br>Ana López</em>`,
+       preguntas:[
+         {pregunta:'¿Para qué puesto solicita empleo Ana?',opciones:['Directora de marketing','Asistente de marketing','Diseñadora gráfica','Profesora'],correcta:1},
+         {pregunta:'¿Dónde estudió Ana?',opciones:['Universidad de Barcelona','Universidad Complutense','Universidad de Madrid','No se dice'],correcta:2},
+         {pregunta:'¿Qué documentos adjunta Ana?',opciones:['Solo el CV','Solo la carta de presentación','CV y carta de presentación','CV y referencias'],correcta:2}]},
+     traduccion:[
+       {es:'Estimada Sra. García:',respuesta:'Dear Ms García,'},
+       {es:'Le escribo para solicitar el puesto de...',respuesta:'I am writing to apply for the position of...'},
+       {es:'Por favor, encuentre adjunto mi CV.',respuesta:'Please find attached my CV.'},
+       {es:'Quedo a la espera de su respuesta.',respuesta:'I look forward to hearing from you.'}]},
+
+    {id:'mensaje-informal',titulo:'Mensajes y chats informales',subtitulo:'Texting, WhatsApp, and informal writing',nivel:'A2',
+     regla:{titulo:'El inglés informal: mensajes, chats y WhatsApp',intro:'El inglés de los mensajes de texto y el WhatsApp es muy diferente al inglés formal. ¡Es más rápido, más corto y lleno de abreviaturas! Aquí aprenderás a escribir como un nativo (joven). 📱',
+       formula:{estructura:'Omite artículos y sujetos en chats informales: "Can\'t come tonight" / "Sounds great!"',negativa:'No uses estas formas en emails formales ni en el trabajo (a menos que tengas mucha confianza)',pregunta:'"When are you free?" / "What time works for you?"'},
+       ejemplos:[{en:'OMG = Oh my God',es:'¡Madre mía!'},{en:'ASAP = As Soon As Possible',es:'Cuanto antes'},{en:'lol = laughing out loud',es:'je je / me muero de risa'}],
+       extra:{titulo:'Abreviaturas y expresiones comunes',casos:[
+         {etiqueta:'📱 Abreviaturas frecuentes',texto:'<strong>BTW</strong> (by the way), <strong>FYI</strong> (for your information), <strong>TBH</strong> (to be honest), <strong>NVM</strong> (never mind)'},
+         {etiqueta:'😊 Expresiones de acuerdo',texto:'"Sounds good!", "Works for me!", "I\'m in!", "Deal!"'},
+         {etiqueta:'🚫 Para rechazar',texto:'"Can\'t make it, sorry!", "No can do.", "Maybe next time!", "Rain check?"'}]}},
+     rellenar:[
+       {frase:'"___, are you coming tonight?" — "by the way"',respuesta:'BTW',pista:'abreviatura de "by the way"'},
+       {frase:'"Need the report ___ — it\'s urgent!" — cuanto antes.',respuesta:'ASAP',pista:'as soon as possible'},
+       {frase:'"Can\'t make it tonight. ___?" — para quedar otro día.',respuesta:'Rain check',pista:'aplazar para otro momento'},
+       {frase:'"Sounds ___!" — para aceptar un plan.',respuesta:'great',pista:'sounds great = ¡perfecto!'}],
+     ordenar:[
+       {palabras:['good','sounds','me','for'],respuesta:'sounds good for me'},
+       {palabras:['tonight','can\'t','sorry','come','I'],respuesta:"I can't come tonight sorry"},
+       {palabras:['are','free?','you','when'],respuesta:'when are you free?'}],
+     pronunciacion:[
+       {frase:"Sounds great! I'm in.",fonetica:"/saʊndz ɡreɪt aɪm ɪn/",consejo:"Habla rápido y con entusiasmo — es una conversación informal, no un discurso."},
+       {frase:"Can't make it, sorry!",fonetica:"/kɑːnt meɪk ɪt ˈsɒri/",consejo:"'Sorry' en inglés británico: /ˈsɒri/ — no 'sorri'."},
+       {frase:"What time works for you?",fonetica:"/wɒt taɪm wɜːrks fər juː/",consejo:"'Works for you' — fluye como una sola unidad. Practica la fluidez."}],
+     comprension:{
+       texto:`<strong>Una conversación por WhatsApp</strong><br><br><strong>Sara:</strong> Hey! Are you free this weekend? 🙂<br><strong>Tom:</strong> Sat morning works, why?<br><strong>Sara:</strong> There's a street food market in the park. Wanna come?<br><strong>Tom:</strong> Sounds great! What time?<br><strong>Sara:</strong> Around 11. BTW, Ana is coming too.<br><strong>Tom:</strong> OMG love Ana! I'm def in. Should I bring anything?<br><strong>Sara:</strong> Nah, just yourself lol. Oh, and cash — not sure they accept cards.<br><strong>Tom:</strong> Ok! See you Sat. Can't wait! 🎉<br><strong>Sara:</strong> 👍 Also, FYI — parking is a nightmare. Come by tube.<br><strong>Tom:</strong> Good to know. TBH I never drive into town anyway!`,
+       preguntas:[
+         {pregunta:'¿Cuándo queda Sara con Tom?',opciones:['El viernes','El sábado por la mañana','El domingo','El sábado por la tarde'],correcta:1},
+         {pregunta:'¿Para qué quedan?',opciones:['Una película','Una cena','Un mercado de street food','Una fiesta'],correcta:2},
+         {pregunta:'¿Qué recomienda Sara sobre el transporte?',opciones:['Ir en coche','Ir en bici','Ir en metro','Ir andando'],correcta:2}]},
+     traduccion:[
+       {es:'¡Qué buena idea! Apúntame.',respuesta:"Sounds great! I'm in!"},
+       {es:'No puedo esta noche. ¿Quedamos otro día?',respuesta:"Can't make it tonight. Rain check?"},
+       {es:'¿Cuándo estás libre este fin de semana?',respuesta:'When are you free this weekend?'},
+       {es:'Por cierto, María también viene.',respuesta:'BTW, María is coming too.'}]},
+
+    {id:'redes-sociales',titulo:'Escribir en redes sociales en inglés',subtitulo:'Captions, posts, and online interaction',nivel:'B1',
+     regla:{titulo:'El inglés de las redes sociales',intro:'Millones de personas se comunican en inglés en Instagram, Twitter/X y TikTok. Saber escribir en inglés en redes sociales te da acceso a audiencias globales. Y puede que también algunos likes extra. 💜',
+       formula:{estructura:'Post efectivo: gancho + contenido + llamada a la acción + hashtags',negativa:'Evita textos demasiado largos en Instagram — ¡la gente hace scroll rapidísimo!',pregunta:'"What\'s your opinion?" / "Drop a comment below!" / "Save this for later!"'},
+       ejemplos:[{en:'"Tried this recipe and wow — game changer! 🍜"',es:'Gancho directo y entusiasta'},{en:'"What\'s your go-to comfort food? Tell me below 👇"',es:'Llamada a la acción / pregunta al público'},{en:'"#foodie #recipe #easymeals"',es:'Hashtags relevantes'}],
+       extra:{titulo:'Vocabulario de redes sociales',casos:[
+         {etiqueta:'💬 Interacción',texto:'"Drop a like", "Share this post", "Tag a friend", "Save for later", "Leave a comment"'},
+         {etiqueta:'📊 Métricas',texto:'"followers, engagement, reach, impressions, views, likes, shares, reposts"'},
+         {etiqueta:'✍️ Tipos de contenido',texto:'"caption, reel, story, post, thread, carousel, poll, Q&A"'}]}},
+     rellenar:[
+       {frase:'"___ a comment below!" — pide comentarios.',respuesta:'Drop',pista:'drop a comment = deja un comentario'},
+       {frase:'"___ this post if you found it useful!" — compartir.',respuesta:'Share',pista:'compartir'},
+       {frase:'"My ___ food is definitely pasta." — favorito habitual.',respuesta:'go-to',pista:'go-to = favorito / de cabecera'},
+       {frase:'"This recipe is a game ___!" — algo que cambia todo.',respuesta:'changer',pista:'game changer = un descubrimiento total'}],
+     ordenar:[
+       {palabras:['a','drop','below!','comment'],respuesta:'drop a comment below!'},
+       {palabras:['this','save','later','for'],respuesta:'save this for later'},
+       {palabras:['your','what\'s','opinion?'],respuesta:"what's your opinion?"}],
+     pronunciacion:[
+       {frase:"Drop a comment below!",fonetica:"/drɒp ə ˈkɒmənt bɪˈləʊ/",consejo:"'Below' — acentúa la segunda sílaba: be-LOW."},
+       {frase:"Save this for later!",fonetica:"/seɪv ðɪs fər ˈleɪtər/",consejo:"'For' es débil /fər/ — no lo acentúes. 'Later' lleva el énfasis."},
+       {frase:"Tag a friend who needs to see this!",fonetica:"/tæɡ ə frɛnd huː niːdz tə siː ðɪs/",consejo:"Frase muy común en redes — apréndetela de memoria como un bloque de vocabulario."}],
+     comprension:{
+       texto:`<strong>¿Cómo escribir una buena caption?</strong><br><br>Writing a great Instagram caption isn't just about pretty words — it's about <strong>strategy</strong>. The first line is crucial: it's what people see before clicking "more". Make it a <strong>hook</strong> — a question, a bold statement, or a surprising fact. Then develop your idea in 2-3 sentences. Keep it <strong>authentic</strong>: people connect with real voices, not corporate speak. End with a <strong>call to action</strong>: "Drop a comment", "Tag a friend", "Save this for later." Finally, add relevant <strong>hashtags</strong> — but not too many. Research suggests 5-10 targeted hashtags work better than 30 generic ones. Above all, be consistent: one good post a day beats five mediocre ones a week.`,
+       preguntas:[
+         {pregunta:'¿Por qué es tan importante la primera línea de una caption?',opciones:['Porque tiene más caracteres','Porque es lo que la gente ve antes de clicar "more"','Porque sale en los hashtags','Porque la lee el algoritmo'],correcta:1},
+         {pregunta:'¿Cuántos hashtags funcionan mejor según el texto?',opciones:['Más de 30','Entre 5 y 10','Solo 1 o 2','No importa el número'],correcta:1},
+         {pregunta:'¿Qué es mejor según el texto?',opciones:['5 posts mediocres a la semana','1 post bueno al día','Muchos posts cortos','Posts muy largos'],correcta:1}]},
+     traduccion:[
+       {es:'Deja un comentario abajo.',respuesta:'Drop a comment below.'},
+       {es:'Guarda esto para más tarde.',respuesta:'Save this for later.'},
+       {es:'¿Cuál es tu opinión?',respuesta:"What's your opinion?"},
+       {es:'Etiqueta a un amigo que necesita ver esto.',respuesta:'Tag a friend who needs to see this.'}]}
+  ],
+
+  expresiones:[
+    {id:'phrasal-verbs-1',titulo:'Phrasal verbs esenciales 1',subtitulo:'Get up, give up, look up, run out of...',nivel:'A2',
+     regla:{titulo:'Los phrasal verbs: verbos que cambian de significado',intro:'Un <strong>phrasal verb</strong> = verbo + partícula (preposición o adverbio). El resultado es un significado completamente nuevo y muchas veces imposible de adivinar. ¡Bienvenido al club de la confusión! 🤯 Pero una vez que los dominas, hablas como un nativo.',
+       formula:{estructura:'Verbo + partícula = nuevo significado',negativa:'"Give" = dar → "Give up" = rendirse (¡¿qué?!)',pregunta:'"Look" = mirar → "Look up" = buscar (en un diccionario / internet)'},
+       ejemplos:[{en:'I give up — it\'s too hard!',es:'¡Me rindo, es demasiado difícil!'},{en:'Look it up in the dictionary.',es:'Búscalo en el diccionario.'},{en:"We've run out of milk.",es:'Se nos ha acabado la leche.'}],
+       extra:{titulo:'Phrasal verbs imprescindibles',casos:[
+         {etiqueta:'⏰ Rutinas',texto:'<strong>wake up</strong> (despertarse), <strong>get up</strong> (levantarse), <strong>go off</strong> (sonar el despertador)'},
+         {etiqueta:'🔍 Información',texto:'<strong>look up</strong> (buscar), <strong>find out</strong> (descubrir), <strong>figure out</strong> (entender/resolver)'},
+         {etiqueta:'🏃 Movimiento/acción',texto:'<strong>run out of</strong> (quedarse sin), <strong>carry on</strong> (continuar), <strong>give up</strong> (rendirse)'}]}},
+     rellenar:[
+       {frase:'I always ___ up at 7am — my alarm is brutal.',respuesta:'wake',pista:'wake up = despertarse'},
+       {frase:"We've run ___ of coffee — disaster!",respuesta:'out',pista:'run out of = quedarse sin'},
+       {frase:'Don\'t ___ up — you\'re nearly there!',respuesta:'give',pista:'give up = rendirse'},
+       {frase:'I need to ___ out what time the film starts.',respuesta:'find',pista:'find out = descubrir'}],
+     ordenar:[
+       {palabras:['give','don\'t','up!'],respuesta:"don't give up!"},
+       {palabras:['run','we\'ve','of','coffee','out'],respuesta:"we've run out of coffee"},
+       {palabras:['up','look','it','dictionary','the','in'],respuesta:'look it up in the dictionary'}],
+     pronunciacion:[
+       {frase:"Don't give up!",fonetica:"/doʊnt ɡɪv ʌp/",consejo:"En los phrasal verbs, la partícula ('up', 'out', 'off') suele llevar el acento. 'Give UP!'"},
+       {frase:"We've run out of time.",fonetica:"/wiːv rʌn aʊt əv taɪm/",consejo:"'Out of' suena rapidísimo: /aʊtəv/. Como una sola palabra."},
+       {frase:"Can you figure it out?",fonetica:"/kæn juː ˈfɪɡər ɪt aʊt/",consejo:"'Figure out' — acento en 'FI-gure'. 'It out' suena rápido y ligero."}],
+     comprension:{
+       texto:`<strong>El día más largo de Sara</strong><br><br>Sara's alarm <strong>went off</strong> at 6am. She <strong>woke up</strong> but didn't <strong>get up</strong> until 6:30. Bad idea. She <strong>ran out of</strong> time and had to skip breakfast. At work, her colleague asked her to <strong>figure out</strong> why the website was down. She spent two hours trying to <strong>find out</strong> the problem. Finally: the server had <strong>run out of</strong> storage space. She <strong>sorted it out</strong> just before the big meeting. "I nearly <strong>gave up</strong>," she told her boss. "But I <strong>carried on</strong> and fixed it." Her boss smiled: "Never <strong>give up</strong>, Sara — that's why we hired you!"`,
+       preguntas:[
+         {pregunta:'¿A qué hora sonó el despertador de Sara?',opciones:['A las 6','A las 6:30','A las 7','A las 7:30'],correcta:0},
+         {pregunta:'¿Cuál era el problema de la web?',opciones:['Un virus','El servidor se quedó sin espacio','No había conexión a internet','Alguien la borró'],correcta:1},
+         {pregunta:'¿Qué dice el jefe al final?',opciones:['Que Sara debe mejorar','Que nunca hay que rendirse','Que el problema no era tan grave','Que mañana habrá otra reunión'],correcta:1}]},
+     traduccion:[
+       {es:'¡No te rindas ahora que estás tan cerca!',respuesta:"Don't give up now, you're so close!"},
+       {es:'Se nos ha acabado el tiempo.',respuesta:"We've run out of time."},
+       {es:'Necesito descubrir qué ha pasado.',respuesta:'I need to find out what happened.'},
+       {es:'¿Puedes buscar el significado en el diccionario?',respuesta:'Can you look up the meaning in the dictionary?'}]},
+
+    {id:'expresiones-cotidianas',titulo:'Expresiones coloquiales del día a día',subtitulo:'Idioms and everyday expressions',nivel:'B1',
+     regla:{titulo:'Expresiones idiomáticas esenciales',intro:'Las <strong>expresiones idiomáticas</strong> son frases cuyo significado NO se puede deducir de las palabras sueltas. Si te dicen "it\'s raining cats and dogs" y miras al cielo buscando animales... vas a tener un problema. 🐱🐶',
+       formula:{estructura:'Expresión → significado real (¡nada que ver con la traducción literal!)',negativa:'"Break a leg!" NO significa "rómpete una pierna" — significa "¡mucha suerte!"',pregunta:'"What does X mean in context?" — siempre busca el contexto'},
+       ejemplos:[{en:'It\'s raining cats and dogs.',es:'Está lloviendo a cántaros.'},{en:"I'm under the weather today.",es:'Hoy no me encuentro muy bien.'},{en:'Break a leg!',es:'¡Mucha suerte! (en teatro / actuaciones)'}],
+       extra:{titulo:'Más expresiones imprescindibles',casos:[
+         {etiqueta:'😤 Frustraciones',texto:'"It\'s driving me crazy!" / "I\'ve had enough!" / "That\'s the last straw!"'},
+         {etiqueta:'🎉 Celebraciones',texto:'"Way to go!" / "That\'s brilliant!" / "You nailed it!" / "Knock it out of the park!"'},
+         {etiqueta:'💡 Ideas y acuerdos',texto:'"That rings a bell." / "I\'m on the fence." / "You\'ve got a point."'}]}},
+     rellenar:[
+       {frase:'"It\'s raining ___ and dogs" — llueve mucho.',respuesta:'cats',pista:'cats and dogs'},
+       {frase:'"___ a leg!" — para desear suerte.',respuesta:'Break',pista:'¡mucha suerte!'},
+       {frase:'"I\'m under the ___" — no me encuentro bien.',respuesta:'weather',pista:'under the weather'},
+       {frase:'"You ___ it!" — lo has hecho perfecto.',respuesta:'nailed',pista:'you nailed it!'}],
+     ordenar:[
+       {palabras:['break','leg!','a'],respuesta:'break a leg!'},
+       {palabras:['under','I\'m','weather','the'],respuesta:"I'm under the weather"},
+       {palabras:['a','that','rings','bell'],respuesta:'that rings a bell'}],
+     pronunciacion:[
+       {frase:"It's raining cats and dogs!",fonetica:"/ɪts ˈreɪnɪŋ kæts ənd dɒɡz/",consejo:"Acentúa 'raining', 'cats' y 'dogs' — son las palabras de contenido."},
+       {frase:"Break a leg!",fonetica:"/breɪk ə lɛɡ/",consejo:"Di esta frase con entusiasmo y energía positiva. ¡La entonación importa!"},
+       {frase:"You've got a point.",fonetica:"/juːv ɡɒt ə pɔɪnt/",consejo:"'You've' es rapidísimo — casi suena como 'yuhv'. Práctica habitual en debates."}],
+     comprension:{
+       texto:`<strong>La reunión más larga del mundo</strong><br><br>It was Monday morning and the office meeting had been going on for two hours. Tom was <strong>under the weather</strong> and really wanted to go home. "I've had enough," he whispered to Sara. "This is <strong>driving me crazy</strong>." The manager was presenting a new idea. "I think this could really <strong>ring a bell</strong> with our clients," he said. Tom whispered: "It's <strong>raining cats and dogs</strong> outside and I'm stuck in here." Sara smiled: "Well, <strong>that's the last straw</strong>. I'm going to say something." She raised her hand. "With all due respect, I think we should wrap up now. We've covered everything." The manager blinked. "You've <strong>got a point</strong>." Tom mentally said: "You <strong>nailed it</strong>, Sara!"`,
+       preguntas:[
+         {pregunta:'¿Cómo se siente Tom al principio de la reunión?',opciones:['Emocionado','Con ganas de trabajar','Enfermo y cansado','Aburrido pero bien'],correcta:2},
+         {pregunta:'¿Qué significa "that\'s the last straw" en el texto?',opciones:['Es la última paja','Es el colmo / ya no aguanto más','Es una buena idea','Es la última oportunidad'],correcta:1},
+         {pregunta:'¿Qué hace Sara para solucionar la situación?',opciones:['Se va de la reunión','Propone terminar la reunión','Empieza a discutir','No hace nada'],correcta:1}]},
+     traduccion:[
+       {es:'Está lloviendo a cántaros.',respuesta:"It's raining cats and dogs."},
+       {es:'¡Mucha suerte con el examen!',respuesta:'Break a leg with the exam!'},
+       {es:'No me encuentro muy bien hoy.',respuesta:"I'm under the weather today."},
+       {es:'Eso me suena. Creo que lo conozco.',respuesta:"That rings a bell. I think I know it."}]},
+
+    {id:'phrasal-verbs-2',titulo:'Phrasal verbs esenciales 2',subtitulo:'Turn up, put off, take over, come across...',nivel:'B1',
+     regla:{titulo:'Más phrasal verbs: nivel intermedio',intro:'¡Volvemos a los phrasal verbs! Si en la lección anterior no te rendiste... ¡bien hecho! (Give up — ¡recuerdas?). Estos son un poco más complejos pero también más útiles para conversaciones reales. 💪',
+       formula:{estructura:'Separables: "Turn it off" / "Put it off" (el objeto puede ir en medio)',negativa:'Inseparables: "Come across something" (no puedes separarlo)',pregunta:'"He came across an old photo" — ¿puede cambiar el orden? NO: "He came it across" ❌'},
+       ejemplos:[{en:"I'll put off the meeting until Friday.",es:'Pospondré la reunión hasta el viernes.'},{en:'She came across her old diary.',es:'Se encontró con su viejo diario.'},{en:'A new manager took over the team.',es:'Un nuevo manager se hizo cargo del equipo.'}],
+       extra:{titulo:'Phrasal verbs clave nivel B1',casos:[
+         {etiqueta:'📅 Tiempo',texto:'<strong>put off</strong> (posponer), <strong>bring forward</strong> (adelantar), <strong>call off</strong> (cancelar)'},
+         {etiqueta:'💼 Trabajo/gestión',texto:'<strong>take over</strong> (hacerse cargo), <strong>hand over</strong> (entregar/ceder), <strong>deal with</strong> (tratar/gestionar)'},
+         {etiqueta:'🔍 Descubrimiento',texto:'<strong>come across</strong> (encontrarse con algo por casualidad), <strong>turn up</strong> (aparecer / aumentar volumen)'}]}},
+     rellenar:[
+       {frase:'We had to ___ off the meeting — too many people were sick.',respuesta:'call',pista:'call off = cancelar'},
+       {frase:'She ___ across her grandmother\'s old letters in the attic.',respuesta:'came',pista:'come across = encontrar por casualidad'},
+       {frase:'The new director ___ over the company in January.',respuesta:'took',pista:'take over = hacerse cargo'},
+       {frase:'Can you ___ up the volume? I can\'t hear properly.',respuesta:'turn',pista:'turn up = subir el volumen'}],
+     ordenar:[
+       {palabras:['the','we','had','cancel','to','meeting'],respuesta:'we had to cancel the meeting'},
+       {palabras:['over','she','the','took','project'],respuesta:'she took over the project'},
+       {palabras:['I','across','old','came','some','photos'],respuesta:'I came across some old photos'}],
+     pronunciacion:[
+       {frase:"Let's call off the meeting.",fonetica:"/lɛts kɔːl ɒf ðə ˈmiːtɪŋ/",consejo:"'Call off' — el acento recae sobre 'OFF'. 'Meeting' también es fuerte."},
+       {frase:"She took over the whole department.",fonetica:"/ʃiː tʊk ˈəʊvər ðə həʊl dɪˈpɑːrtmənt/",consejo:"'Took over' — 'over' lleva el acento en la partícula. 'Department': de-PART-ment."},
+       {frase:"Can you turn it up a bit?",fonetica:"/kæn juː tɜːrn ɪt ʌp ə bɪt/",consejo:"'Turn it up' — 'up' lleva el énfasis. Fíjate cómo el objeto ('it') va en medio."}],
+     comprension:{
+       texto:`<strong>El caos de la oficina</strong><br><br>It was a disaster of a week at FlexCorp. First, the CEO announced she was <strong>handing over</strong> control of the company to a new director. Nobody had seen it coming. The new director, Mr Wells, immediately <strong>took over</strong> and called an emergency meeting — which he then <strong>called off</strong> because he couldn't find the meeting room. Meanwhile, an intern <strong>came across</strong> some embarrassing old emails from the previous CEO while sorting files. HR had to <strong>deal with</strong> the situation quickly. The weekly Friday drinks were <strong>put off</strong> indefinitely. To make things worse, someone had <strong>turned up</strong> the office heating to 30°C by accident. Everyone was sweating and miserable. "This is fine," said Tom, clearly lying.`,
+       preguntas:[
+         {pregunta:'¿Qué hizo la CEO al principio de la semana?',opciones:['Convocó una reunión','Cedió el control de la empresa','Despidió al director','Se tomó vacaciones'],correcta:1},
+         {pregunta:'¿Qué encontró el becario?',opciones:['Un documento importante','Unos emails comprometedores del CEO anterior','El dinero de la caja','Un informe secreto'],correcta:1},
+         {pregunta:'¿Por qué hacía tanto calor en la oficina?',opciones:['La calefacción estaba rota','Alguien subió la calefacción sin querer','Era verano','Las ventanas estaban cerradas'],correcta:1}]},
+     traduccion:[
+       {es:'Tuvimos que cancelar la reunión del lunes.',respuesta:'We had to call off the Monday meeting.'},
+       {es:'Me encontré con unas fotos muy antiguas de mi abuelo.',respuesta:"I came across some very old photos of my grandfather."},
+       {es:'El nuevo jefe se ha hecho cargo del equipo.',respuesta:'The new manager has taken over the team.'},
+       {es:'¿Puedes subir el volumen un poco?',respuesta:'Can you turn it up a bit?'}]}
+  ]
+};
+
+// ======================== UTILS ========================
+function goTo(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('screen-'+s).classList.add('active');window.scrollTo(0,0);}
+function showToast(msg,type=''){const t=document.getElementById('toast');t.textContent=msg;t.className='feedback-toast show '+type;setTimeout(()=>{t.className='feedback-toast';},3000);}
+
+// ======================== BIENVENIDA ========================
+const nameInput=document.getElementById('name-input'),startBtn=document.getElementById('start-btn');
+nameInput.addEventListener('input',()=>{startBtn.disabled=nameInput.value.trim().length<2;});
+nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!startBtn.disabled)startApp();});
+function startApp(){
+  userName=nameInput.value.trim();
+  document.getElementById('greeting-name').textContent='¡Hola, '+userName+'! 👋';
+  updateXP();
+  goTo('topics');
+}
+function updateXP(){
+  const max=300;const pct=Math.min(totalXP/max*100,100);
+  document.getElementById('xp-fill').style.width=pct+'%';
+  document.getElementById('xp-pts').textContent=totalXP+' XP';
+}
+
+// ======================== LECCIONES ========================
+function mostrarLecciones(cat){
+  currentCategory=cat;
+  const nombres={gramatica:'Gramática',vocabulario:'Vocabulario',pronunciacion:'Pronunciación',lectura:'Comprensión lectora',escritura:'Escritura',expresiones:'Expresiones y phrasal verbs'};
+  document.getElementById('category-label').textContent=nombres[cat];
+  document.getElementById('category-title').textContent='Elige una lección, '+userName;
+  const lista=document.getElementById('lessons-list');
+  const lecs=LECCIONES[cat]||[];
+  lista.innerHTML=lecs.length?lecs.map((l,i)=>`<div class="lesson-row" onclick="iniciarLeccion('${cat}',${i})"><div class="lesson-number">${i+1}</div><div class="lesson-info"><div class="lesson-title">${l.titulo}</div><div class="lesson-subtitle">${l.subtitulo}</div></div><div class="lesson-level">${l.nivel}</div><div class="lesson-arrow">›</div></div>`).join(''):'<div style="text-align:center;padding:2rem;color:var(--gray400);">¡Más lecciones próximamente!</div>';
+  goTo('lessons');
+}
+
+function iniciarLeccion(cat,idx){
+  currentLesson=LECCIONES[cat][idx];
+  currentPhase=0;
+  totalScore=0;
+  maxScore=0;
+  respuestasLectura = {}; // Reset respuestasLectura for each new lesson
+  construirLeccion();
+  goTo('lesson');
+  goPhase(0);
+}
+
+function construirLeccion(){
+  const l=currentLesson;
+  document.getElementById('rule-title').textContent=l.regla.titulo;
+  document.getElementById('rule-intro').innerHTML=l.regla.intro;
+  document.getElementById('rule-formula-card').innerHTML=`<div class="rule-card-title">Fórmula</div><div class="rule-formula">✅ ${l.regla.formula.estructura}</div><div class="rule-formula" style="margin-top:0.4rem">❌ ${l.regla.formula.negativa}</div><div class="rule-formula" style="margin-top:0.4rem">❓ ${l.regla.formula.pregunta}</div><div class="rule-examples">${l.regla.ejemplos.map(e=>`<div class="rule-example"><span class="en">${e.en}</span><span class="es">${e.es}</span></div>`).join('')}</div>`;
+  document.getElementById('rule-extra-card').innerHTML=`<div class="rule-extra-title">${l.regla.extra.titulo}</div>${l.regla.extra.casos.map(c=>`<div class="rule-case"><div class="rule-case-label">${c.etiqueta}</div><div class="rule-case-text">${c.texto}</div></div>`).join('')}`;
+
+  // rellenar
+  document.getElementById('fill-items').innerHTML=l.rellenar.map((f,i)=>{const p=f.frase.split('___');return`<div class="exercise-item"><div class="exercise-sentence">${p[0]}<input class="fill-input" id="fill-${i}" type="text" placeholder="..." autocomplete="off"/>${p[1]||''}</div><div class="hint-text">💡 Pista: ${f.pista}</div><div class="answer-reveal" id="fill-ans-${i}"></div></div>`;}).join('');
+  document.getElementById('fill-next').style.display='none';
+
+  // ordenar palabras
+  orderState={};
+  document.getElementById('order-items').innerHTML=l.ordenar.map((o,i)=>{
+    const shuffled=[...o.palabras].sort(()=>Math.random()-0.5);
+    orderState[i]={words:shuffled,selected:[],correct:o.respuesta};
+    return `<div class="exercise-item" id="order-item-${i}">
+      <div class="exercise-sentence">Forma una frase correcta:</div>
+      <div class="answer-area" id="order-answer-${i}"></div>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <div class="word-bank" id="order-bank-${i}">${shuffled.map((w,j)=>`<button class="word-chip" id="chip-${i}-${j}" onclick="selectWord(${i},${j},'${w.replace(/'/g,"\\'")}')"> ${w}</button>`).join('')}</div>
+        <button class="btn-clear-ghost" onclick="clearOrder(${i})">↺ Limpiar</button>
+      </div>
+      <div class="answer-reveal" id="order-ans-${i}"></div>
+    </div>`;
+  }).join('');
+  document.getElementById('order-next').style.display='none';
+
+  // pronunciación
+  document.getElementById('pronun-items').innerHTML=l.pronunciacion.map((p,i)=>`<div class="exercise-item"><div class="pronun-sentence">${p.frase}</div><div class="pronun-phonetic">${p.fonetica}</div><button class="listen-btn" onclick="hablar('${p.frase.replace(/'/g,"\\'")}',${i})"><span>🔊</span> Escuchar</button><div class="speaking-anim" id="anim-${i}"><span></span><span></span><span></span><span></span><span></span></div><div class="pronun-tips"><div class="pronun-tip">💡 ${p.consejo}</div></div></div>`).join('');
+
+  // comprensión
+  document.getElementById('reading-text').innerHTML=l.comprension.texto;
+  document.getElementById('reading-items').innerHTML=l.comprension.preguntas.map((q,i)=>`<div class="exercise-item"><div class="exercise-sentence">${i+1}. ${q.pregunta}</div><div class="mcq-options" id="mcq-${i}">${q.opciones.map((o,j)=>`<button class="mcq-btn" onclick="seleccionarOpcion(${i},${j},${q.correcta})">${o}</button>`).join('')}</div><div class="answer-reveal" id="read-ans-${i}"></div></div>`).join('');
+  document.getElementById('reading-next').style.display='none';
+
+  // traducción
+  document.getElementById('translate-items').innerHTML=l.traduccion.map((t,i)=>`<div class="exercise-item"><div class="exercise-sentence">🇪🇸 ${t.es}</div><textarea class="translate-input" id="trans-${i}" placeholder="Escribe tu traducción aquí..."></textarea><div class="answer-reveal" id="trans-ans-${i}"></div></div>`).join('');
+  document.getElementById('translate-next').style.display='none';
+}
+
+const NOMBRES_FASE=['📖 Regla','✏️ Ejercicio 1','🔀 Ejercicio 2','🎙️ Ejercicio 3','📖 Ejercicio 4','🔄 Ejercicio 5'];
+const IDS_FASE=['phase-rule','phase-fill','phase-order','phase-pronun','phase-reading','phase-translate'];
+function goPhase(n){
+  currentPhase=n;
+  IDS_FASE.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i===n));
+  document.getElementById('progress-label').textContent=`Paso ${n+1} de 6`;
+  document.getElementById('progress-fill').style.width=((n+1)/6*100)+'%';
+  document.getElementById('step-label').textContent=NOMBRES_FASE[n];
+  window.scrollTo(0,0);
+}
+
+// RELLENAR HUECOS
+function checkFill(){
+  let ok=true,correctas=0;
+  currentLesson.rellenar.forEach((f,i)=>{
+    const inp=document.getElementById('fill-'+i),ans=document.getElementById('fill-ans-'+i);
+    const v=inp.value.trim().toLowerCase(),c=f.respuesta.toLowerCase();
+    if(v===c){inp.classList.add('correct');inp.classList.remove('wrong');ans.textContent='✅ ¡Correcto!';ans.className='answer-reveal correct-ans show';correctas++;}
+    else{inp.classList.add('wrong');inp.classList.remove('correct');ans.innerHTML=`❌ La respuesta correcta es: <strong>${f.respuesta}</strong>`;ans.className='answer-reveal wrong-ans show';ok=false;}
+  });
+  totalScore+=correctas;maxScore+=currentLesson.rellenar.length;
+  document.getElementById('fill-next').style.display='inline-flex';
+  const msgs=['🎉 ¡Perfecto! ¡Todo correcto!','😎 ¡Muy bien! Casi perfecto.','💪 ¡Bien! Sigue practicando.','📚 Repasa un poco más — ¡tú puedes!'];
+  const pct=correctas/currentLesson.rellenar.length;
+  showToast(ok?msgs[0]:pct>=0.75?msgs[1]:pct>=0.5?msgs[2]:msgs[3],ok?'success':'');
+}
+
+// ORDENAR PALABRAS
+function selectWord(qi,wi,word){
+  const state=orderState[qi];
+  const chip=document.getElementById(`chip-${qi}-${wi}`);
+  if(chip.classList.contains('used'))return;
+  chip.classList.add('used');
+  state.selected.push({wi,word});
+  renderAnswer(qi);
+}
+function renderAnswer(qi){
+  const state=orderState[qi];
+  const area=document.getElementById(`order-answer-${qi}`);
+  area.innerHTML=state.selected.map((s,idx)=>`<button class="answer-chip" onclick="removeWord(${qi},${idx})">${s.word}</button>`).join('');
+}
+function removeWord(qi,idx){
+  const state=orderState[qi];
+  const removed=state.selected.splice(idx,1)[0];
+  document.getElementById(`chip-${qi}-${removed.wi}`).classList.remove('used');
+  renderAnswer(qi);
+}
+function clearOrder(qi){
+  const state=orderState[qi];
+  state.selected=[];
+  state.words.forEach((_,wi)=>{const c=document.getElementById(`chip-${qi}-${wi}`);if(c)c.classList.remove('used');});
+  renderAnswer(qi);
+}
+function checkOrder(){
+  let correctas=0;
+  Object.keys(orderState).forEach(qi=>{
+    const state=orderState[qi];
+    const ans=document.getElementById(`order-ans-${qi}`);
+    const userAnswer=state.selected.map(s=>s.word).join(' ').toLowerCase().replace(/[.,!?]/g,'').trim();
+    const correct=state.correct.toLowerCase().replace(/[.,!?]/g,'').trim();
+    if(userAnswer===correct){ans.textContent='✅ ¡Correcto!';ans.className='answer-reveal correct-ans show';correctas++;}
+    else{ans.innerHTML=`❌ Respuesta correcta: <strong>${state.correct}</strong>`;ans.className='answer-reveal wrong-ans show';}
+  });
+  const total=Object.keys(orderState).length;
+  totalScore+=correctas;maxScore+=total;
+  document.getElementById('order-next').style.display='inline-flex';
+  showToast(`${correctas}/${total} correctas`,correctas===total?'success':'');
+}
+
+// PRONUNCIACIÓN
+function hablar(texto,idx){
+  if(!window.speechSynthesis){showToast('Audio no disponible en tu navegador');return;}
+  const anim=document.getElementById('anim-'+idx);window.speechSynthesis.cancel();
+  const utt=new SpeechSynthesisUtterance(texto);utt.lang='en-GB';utt.rate=0.85;
+  const voces=window.speechSynthesis.getVoices();const voz=voces.find(v=>v.lang.startsWith('en'));
+  if(voz)utt.voice=voz;anim.classList.add('active');
+  utt.onend=()=>anim.classList.remove('active');utt.onerror=()=>anim.classList.remove('active');
+  window.speechSynthesis.speak(utt);
+}
+window.speechSynthesis&&(window.speechSynthesis.onvoiceschanged=()=>{});
+
+// COMPRENSIÓN
+// let respuestasLectura={}; // Moved initialization to global scope and reset in iniciarLeccion
+function seleccionarOpcion(qIdx,ansIdx,correcta){
+  const btns=document.querySelectorAll(`#mcq-${qIdx} .mcq-btn`);
+  btns.forEach(b=>b.disabled=true); // Disable all buttons for this question after selection
+
+  const ans=document.getElementById('read-ans-'+qIdx);
+  if(ansIdx===correcta){
+    btns[ansIdx].classList.add('selected-correct');
+    ans.textContent='✅ ¡Correcto!';
+    ans.className='answer-reveal correct-ans show';
+    respuestasLectura[qIdx]=true;
+  }
+  else{
+    btns[ansIdx].classList.add('selected-wrong');
+    btns[correcta].classList.add('reveal-correct'); // Highlight the correct answer
+    ans.innerHTML=`❌ La respuesta correcta es: <strong>${currentLesson.comprension.preguntas[qIdx].opciones[correcta]}</strong>`;
+    ans.className='answer-reveal wrong-ans show';
+    respuestasLectura[qIdx]=false;
+  }
+}
+
+function checkReading(){
+  const qs=currentLesson.comprension.preguntas;
+  qs.forEach((_,i)=>{
+    // If a question was not answered, mark it as incorrect and disable buttons
+    if(respuestasLectura[i]===undefined){
+      const btns=document.querySelectorAll(`#mcq-${i} .mcq-btn`);
+      btns.forEach(b=>b.disabled=true);
+      const ans=document.getElementById('read-ans-'+i);
+      ans.textContent='La próxima vez selecciona una respuesta.';
+      ans.className='answer-reveal wrong-ans show';
+      respuestasLectura[i]=false; // Mark as false if not answered
+    }
+  });
+  const correctas=Object.values(respuestasLectura).filter(Boolean).length;
+  totalScore+=correctas;
+  maxScore+=qs.length;
+  // respuestasLectura={}; // This reset is now handled by iniciarLeccion for the next lesson
+
+  document.getElementById('reading-next').style.display='inline-flex';
+  showToast(`${correctas}/${qs.length} correctas`,correctas===qs.length?'success':'');
+}
+
+// TRADUCCIÓN
+function checkTranslate(){
+  let correctas=0;
+  currentLesson.traduccion.forEach((t,i)=>{
+    const inp=document.getElementById('trans-'+i),ans=document.getElementById('trans-ans-'+i);
+    const usuario=inp.value.trim().toLowerCase().replace(/[.,!?]/g,'');
+    const esperada=t.respuesta.toLowerCase().replace(/[.,!?]/g,'');
+    const palabras=esperada.split(' ').filter(w=>w.length>2);
+    const ok=palabras.filter(k=>usuario.includes(k)).length>=Math.ceil(palabras.length*0.75);
+    if(ok){ans.innerHTML=`✅ <strong>Respuesta modelo:</strong> ${t.respuesta}`;ans.className='answer-reveal correct-ans show';correctas++;}
+    else{ans.innerHTML=`💡 <strong>Respuesta modelo:</strong> ${t.respuesta}`;ans.className='answer-reveal wrong-ans show';}
+  });
+  totalScore+=correctas;maxScore+=currentLesson.traduccion.length;
+  document.getElementById('translate-next').style.display='inline-flex';
+  showToast(`${correctas}/${currentLesson.traduccion.length} correctas`,correctas===currentLesson.traduccion.length?'success':'');
+}
+
+// FINAL
+function finishLesson(){
+  const pct=maxScore>0?Math.round(totalScore/maxScore*100):100;
+  const xpGanado=Math.round(pct/100*50);
+  totalXP+=xpGanado;
+  updateXP();
+  document.getElementById('final-score').textContent=pct+'%';
+  document.getElementById('complete-name').textContent=userName;
+
+  let icon,msg;
+  if(pct===100){
+    icon='🏆';
+    msg=`¡PERFECTO, ${userName}! ¡100%! Eso no lo hace nadie. Eres un crack absoluto. Shakespeare estaría orgulloso. 🎭`;
+  } else if(pct>=90){
+    icon='🌟';
+    msg=`¡Casi perfecto! Con un ${pct}% estás a un paso de la élite. Que se te da bien el inglés, ¿eh? 😎 +${xpGanado} XP`;
+  } else if(pct>=75){
+    icon='💪';
+    msg=`¡Muy buen trabajo! Un ${pct}% sólido. Eres como el inglés de una película — impresionante pero mejorable. 🎬 +${xpGanado} XP`;
+  } else if(pct>=60){
+    icon='📚';
+    msg=`Un ${pct}% — ¡vas bien! Repasa los errores, que cada fallo es una lección gratis. ¡El aprendizaje es así de misterioso! 🧩 +${xpGanado} XP`;
+  } else {
+    icon='🔄';
+    msg=`Un ${pct}%... ¡No te preocupes! Los mejores pianistas también rompieron muchas cuerdas. Repasa la regla y vuelve a intentarlo. +${xpGanado} XP 💜`;
+  }
+
+  document.getElementById('complete-icon').textContent=icon;
+  document.getElementById('complete-msg').textContent=msg;
+  spawnConfetti();
+  goTo('complete');
+}
+
+function spawnConfetti(){
+  const colors=['#8b5cf6','#a37fff','#c3adff','#ddd3ff','#f0ebff','#7c3aed','#fbbf24','#34d399'];
+  for(let i=0;i<70;i++){const c=document.createElement('div');c.className='confetti-piece';c.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*2}s;animation-duration:${2+Math.random()*2}s;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'}`;document.body.appendChild(c);setTimeout(()=>c.remove(),5000);}
+}
+</script>
+</body>
+</html>
